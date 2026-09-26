@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react"
+
 import { useMedicamentosStore } from "../../store/medicamentosStore"
+import { useAuthStore } from "../../store/authStore"
 
 export default function FormuMedicamentos() {
   const {
@@ -8,7 +10,12 @@ export default function FormuMedicamentos() {
     agregarGastoMedicamento,
     editarGastoMedicamento,
     cancelarEdicion,
+    guardando,
   } = useMedicamentosStore()
+
+  const usuario = useAuthStore(
+    (state) => state.usuario
+  )
 
   const [monto, setMonto] = useState("")
   const [detalle, setDetalle] = useState("")
@@ -37,9 +44,20 @@ export default function FormuMedicamentos() {
     setFecha("")
   }
 
+  const obtenerPeriodo = (fecha: string) => {
+    const [anio, mes] = fecha.split("-")
+
+    return `${anio}-${mes}`
+  }
+
   const guardarGasto = async () => {
     if (!monto || !detalle.trim() || !fecha) {
       alert("Completá todos los campos")
+      return
+    }
+
+    if (!usuario) {
+      alert("No hay un usuario conectado")
       return
     }
 
@@ -47,6 +65,8 @@ export default function FormuMedicamentos() {
       monto: Number(monto),
       detalle: detalle.trim(),
       fecha,
+      periodo: obtenerPeriodo(fecha),
+      usuarioId: usuario.uid,
     }
 
     try {
@@ -63,11 +83,13 @@ export default function FormuMedicamentos() {
       cancelarEdicion()
     } catch (error) {
       console.error(
-        "Error al guardar el gasto:",
+        "Error al guardar el medicamento:",
         error
       )
 
-      alert("No se pudo guardar el gasto")
+      alert(
+        "No se pudo guardar el gasto"
+      )
     }
   }
 
@@ -80,8 +102,8 @@ export default function FormuMedicamentos() {
     <div className="bg-white border border-gray-200 rounded-xl shadow-sm p-4 sm:p-6 mb-6">
       <h3 className="text-lg font-semibold text-gray-800 mb-4">
         {editandoId
-          ? "Editar gasto de medicamentos"
-          : "Nuevo gasto de medicamentos"}
+          ? "Editar gasto de medicamento"
+          : "Nuevo gasto de medicamento"}
       </h3>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -98,7 +120,25 @@ export default function FormuMedicamentos() {
             }
             placeholder="Ej: 15000"
             min="0"
-            className="w-full border border-gray-300 rounded-lg px-3 py-2.5 outline-none focus:ring-2 focus:ring-blue-500"
+            disabled={guardando}
+            className="w-full border border-gray-300 rounded-lg px-3 py-2.5 outline-none focus:ring-2 focus:ring-blue-500 disabled:bg-gray-100"
+          />
+        </div>
+
+        <div>
+          <label className="block text-sm font-medium text-gray-700 mb-1">
+            Detalle
+          </label>
+
+          <input
+            type="text"
+            value={detalle}
+            onChange={(e) =>
+              setDetalle(e.target.value)
+            }
+            placeholder="Ej: Medicamentos farmacia"
+            disabled={guardando}
+            className="w-full border border-gray-300 rounded-lg px-3 py-2.5 outline-none focus:ring-2 focus:ring-blue-500 disabled:bg-gray-100"
           />
         </div>
 
@@ -113,23 +153,8 @@ export default function FormuMedicamentos() {
             onChange={(e) =>
               setFecha(e.target.value)
             }
-            className="w-full border border-gray-300 rounded-lg px-3 py-2.5 outline-none focus:ring-2 focus:ring-blue-500"
-          />
-        </div>
-
-        <div className="sm:col-span-2">
-          <label className="block text-sm font-medium text-gray-700 mb-1">
-            Detalle
-          </label>
-
-          <input
-            type="text"
-            value={detalle}
-            onChange={(e) =>
-              setDetalle(e.target.value)
-            }
-            placeholder="Ej: Ibuprofeno"
-            className="w-full border border-gray-300 rounded-lg px-3 py-2.5 outline-none focus:ring-2 focus:ring-blue-500"
+            disabled={guardando}
+            className="w-full border border-gray-300 rounded-lg px-3 py-2.5 outline-none focus:ring-2 focus:ring-blue-500 disabled:bg-gray-100"
           />
         </div>
       </div>
@@ -137,20 +162,24 @@ export default function FormuMedicamentos() {
       <div className="flex flex-col sm:flex-row gap-3 mt-5">
         <button
           onClick={guardarGasto}
-          className="w-full sm:w-auto bg-green-600 hover:bg-green-700 text-white font-medium px-5 py-2.5 rounded-lg transition"
+          disabled={guardando}
+          className="w-full sm:w-auto bg-green-600 hover:bg-green-700 text-white font-medium px-5 py-2.5 rounded-lg transition disabled:opacity-50 disabled:cursor-not-allowed"
         >
-          {editandoId
-            ? "Guardar cambios"
-            : "Agregar"}
+          {guardando
+            ? "Guardando..."
+            : editandoId
+              ? "Guardar cambios"
+              : "Agregar"}
         </button>
 
         <button
           onClick={limpiarFormulario}
-          className="w-full sm:w-auto bg-gray-200 hover:bg-gray-300 text-gray-800 font-medium px-5 py-2.5 rounded-lg transition"
+          disabled={guardando}
+          className="w-full sm:w-auto bg-gray-200 hover:bg-gray-300 text-gray-800 font-medium px-5 py-2.5 rounded-lg transition disabled:opacity-50 disabled:cursor-not-allowed"
         >
           Cancelar
         </button>
       </div>
     </div>
   )
-}
+} 

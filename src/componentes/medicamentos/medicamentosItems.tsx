@@ -1,20 +1,28 @@
+import type { GastoMedicamento } from "../../types/gastos"
 import { useMedicamentosStore } from "../../store/medicamentosStore"
+import { obtenerNombrePorUid } from "../../fnFirebase/helperUsuarios"
 
 type Props = {
+  gastos: GastoMedicamento[]
   comenzarEditar: (id: string) => void
+  guardando: boolean
+  eliminando: boolean
 }
 
 export default function MedicamentosItems({
+  gastos,
   comenzarEditar,
+  guardando,
+  eliminando,
 }: Props) {
-  const {
-    gastosMedicamentos,
-    eliminarGastoMedicamento,
-  } = useMedicamentosStore()
+  const eliminarGastoMedicamento =
+    useMedicamentosStore(
+      (state) => state.eliminarGastoMedicamento
+    )
 
   return (
     <div className="grid grid-cols-1 gap-2">
-      {gastosMedicamentos.map((gasto) => (
+      {gastos.map((gasto) => (
         <div
           key={gasto.id}
           className="rounded-lg border border-gray-200 bg-white px-3 py-2.5 transition"
@@ -36,6 +44,10 @@ export default function MedicamentosItems({
               <p className="text-sm sm:text-base font-bold text-gray-900">
                 ${gasto.monto.toLocaleString("es-AR")}
               </p>
+
+              <p className="text-sm text-gray-400">
+                👤 {obtenerNombrePorUid(gasto.usuarioId)}
+              </p>
             </div>
 
             <div className="flex shrink-0 gap-1">
@@ -43,7 +55,11 @@ export default function MedicamentosItems({
                 onClick={() =>
                   comenzarEditar(gasto.id)
                 }
-                className="px-2 py-1.5 rounded-md bg-blue-100 hover:bg-blue-200 text-blue-800 text-[10px] sm:text-xs font-medium transition"
+                disabled={
+                  guardando ||
+                  eliminando
+                }
+                className="px-2 py-1.5 rounded-md bg-blue-100 hover:bg-blue-200 text-blue-800 text-[10px] sm:text-xs font-medium transition disabled:opacity-50"
               >
                 Editar
               </button>
@@ -52,7 +68,7 @@ export default function MedicamentosItems({
                 onClick={() => {
                   const confirmar =
                     window.confirm(
-                      `¿Querés eliminar "${gasto.detalle}"?`
+                      `¿Querés eliminar el gasto "${gasto.detalle}"?`
                     )
 
                   if (confirmar) {
@@ -61,9 +77,15 @@ export default function MedicamentosItems({
                     )
                   }
                 }}
-                className="px-2 py-1.5 rounded-md bg-red-100 hover:bg-red-200 text-red-800 text-[10px] sm:text-xs font-medium transition"
+                disabled={
+                  guardando ||
+                  eliminando
+                }
+                className="px-2 py-1.5 rounded-md bg-red-100 hover:bg-red-200 text-red-800 text-[10px] sm:text-xs font-medium transition disabled:opacity-50"
               >
-                Eliminar
+                {eliminando
+                  ? "Eliminando..."
+                  : "Eliminar"}
               </button>
             </div>
           </div>

@@ -15,6 +15,10 @@ type MedicamentosStore = {
   mostrarFormulario: boolean
   editandoId: string | null
 
+  cargando: boolean
+  guardando: boolean
+  eliminando: boolean
+
   cargarGastosMedicamentos: () => Promise<void>
 
   agregarGastoMedicamento: (
@@ -44,49 +48,80 @@ export const useMedicamentosStore =
     mostrarFormulario: false,
     editandoId: null,
 
-    cargarGastosMedicamentos: async () => {
-      const gastos =
-        await obtenerGastosMedicamentos()
+    cargando: false,
+    guardando: false,
+    eliminando: false,
 
-      set({
-        gastosMedicamentos: gastos,
-      })
+    cargarGastosMedicamentos: async () => {
+      set({ cargando: true })
+
+      try {
+        const gastos =
+          await obtenerGastosMedicamentos()
+
+        set({
+          gastosMedicamentos: gastos,
+        })
+      } finally {
+        set({ cargando: false })
+      }
     },
 
     agregarGastoMedicamento: async (gasto) => {
-      await agregarGastoMedicamento(gasto)
+      set({ guardando: true })
 
-      const gastos =
-        await obtenerGastosMedicamentos()
+      try {
+        await agregarGastoMedicamento(gasto)
 
-      set({
-        gastosMedicamentos: gastos,
-      })
+        const gastos =
+          await obtenerGastosMedicamentos()
+
+        set({
+          gastosMedicamentos: gastos,
+        })
+      } finally {
+        set({ guardando: false })
+      }
     },
 
     editarGastoMedicamento: async (
       id,
       gasto
     ) => {
-      await editarGastoMedicamento(id, gasto)
+      set({ guardando: true })
 
-      const gastos =
-        await obtenerGastosMedicamentos()
+      try {
+        await editarGastoMedicamento(
+          id,
+          gasto
+        )
 
-      set({
-        gastosMedicamentos: gastos,
-      })
+        const gastos =
+          await obtenerGastosMedicamentos()
+
+        set({
+          gastosMedicamentos: gastos,
+        })
+      } finally {
+        set({ guardando: false })
+      }
     },
 
     eliminarGastoMedicamento: async (id) => {
-      await eliminarGastoMedicamento(id)
+      set({ eliminando: true })
 
-      const gastos =
-        await obtenerGastosMedicamentos()
+      try {
+        await eliminarGastoMedicamento(id)
 
-      set({
-        gastosMedicamentos: gastos,
-      })
+        const gastos =
+          await obtenerGastosMedicamentos()
+
+        set({
+          gastosMedicamentos: gastos,
+        })
+      } finally {
+        set({ eliminando: false })
+      }
     },
 
     mostrarForm: () => {

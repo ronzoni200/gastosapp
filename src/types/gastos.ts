@@ -27,6 +27,8 @@ export type GastoMedicamento = {
   monto: number
   detalle: string
   fecha: string
+  periodo: string
+  usuarioId: string
 }
 
 export type GastoOtro = {

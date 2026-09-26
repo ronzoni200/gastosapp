@@ -1,5 +1,8 @@
 import { useEffect } from "react"
+
 import { useMedicamentosStore } from "../../store/medicamentosStore"
+import { usePeriodoStore } from "../../store/periodoStore"
+
 import FormuMedicamentos from "./formuMedicamentos"
 import MedicamentosItems from "./medicamentosItems"
 
@@ -10,17 +13,42 @@ export default function Medicamentos() {
     cargarGastosMedicamentos,
     mostrarForm,
     comenzarEdicion,
+    cargando,
+    guardando,
+    eliminando,
   } = useMedicamentosStore()
+
+  const periodoSeleccionado = usePeriodoStore(
+    (state) => state.periodoSeleccionado
+  )
 
   useEffect(() => {
     cargarGastosMedicamentos()
   }, [cargarGastosMedicamentos])
 
-  const total = gastosMedicamentos.reduce(
+  const gastosDelPeriodo =
+    gastosMedicamentos.filter(
+      (gasto) =>
+        gasto.periodo === periodoSeleccionado
+    )
+
+  const total = gastosDelPeriodo.reduce(
     (acumulado, gasto) =>
       acumulado + gasto.monto,
     0
   )
+
+  const [anio, mes] = periodoSeleccionado
+    .split("-")
+    .map(Number)
+
+  const nombreMes = new Date(
+    anio,
+    mes - 1,
+    1
+  ).toLocaleDateString("es-AR", {
+    month: "long",
+  })
 
   return (
     <main className="max-w-4xl mx-auto px-4 sm:px-6 pb-8">
@@ -28,6 +56,10 @@ export default function Medicamentos() {
         <h1 className="text-2xl sm:text-3xl font-bold text-gray-900">
           Medicamentos
         </h1>
+
+        <p className="text-sm sm:text-base text-gray-500 mt-1 capitalize">
+          {nombreMes} {anio}
+        </p>
 
         <p className="text-sm sm:text-base text-gray-500 mt-1">
           Registrá tus gastos de medicamentos
@@ -47,7 +79,12 @@ export default function Medicamentos() {
       <div className="mb-6">
         <button
           onClick={mostrarForm}
-          className="w-full sm:w-auto bg-green-600 hover:bg-green-700 text-white font-medium px-5 py-2.5 rounded-lg transition"
+          disabled={
+            cargando ||
+            guardando ||
+            eliminando
+          }
+          className="w-full sm:w-auto bg-green-600 hover:bg-green-700 text-white font-medium px-5 py-2.5 rounded-lg transition disabled:opacity-50 disabled:cursor-not-allowed"
         >
           + Agregar gasto
         </button>
@@ -57,13 +94,21 @@ export default function Medicamentos() {
         <FormuMedicamentos />
       )}
 
-      {gastosMedicamentos.length > 0 ? (
+      {cargando ? (
+        <p className="text-center text-gray-500 py-6">
+          Cargando gastos...
+        </p>
+      ) : gastosDelPeriodo.length > 0 ? (
         <MedicamentosItems
+          gastos={gastosDelPeriodo}
           comenzarEditar={comenzarEdicion}
+          guardando={guardando}
+          eliminando={eliminando}
         />
       ) : (
         <div className="text-center py-10 text-gray-500">
-          Todavía no hay gastos de medicamentos.
+          No hay gastos de medicamentos
+          registrados para este período.
         </div>
       )}
     </main>
