@@ -18,6 +18,8 @@ export type GastoCombustible = {
   monto: number
   tipo: "NAFTA" | "GNC"
   fecha: string
+  periodo: string
+  usuarioId: string
 }
 
 export type GastoMedicamento = {

@@ -15,6 +15,10 @@ type CombustibleStore = {
   mostrarFormulario: boolean
   editandoId: string | null
 
+  cargando: boolean
+  guardando: boolean
+  eliminando: boolean
+
   cargarGastosCombustible: () => Promise<void>
 
   agregarGastoCombustible: (
@@ -44,49 +48,80 @@ export const useCombustibleStore =
     mostrarFormulario: false,
     editandoId: null,
 
-    cargarGastosCombustible: async () => {
-      const gastos =
-        await obtenerGastosCombustible()
+    cargando: false,
+    guardando: false,
+    eliminando: false,
 
-      set({
-        gastosCombustible: gastos,
-      })
+    cargarGastosCombustible: async () => {
+      set({ cargando: true })
+
+      try {
+        const gastos =
+          await obtenerGastosCombustible()
+
+        set({
+          gastosCombustible: gastos,
+        })
+      } finally {
+        set({ cargando: false })
+      }
     },
 
     agregarGastoCombustible: async (gasto) => {
-      await agregarGastoCombustible(gasto)
+      set({ guardando: true })
 
-      const gastos =
-        await obtenerGastosCombustible()
+      try {
+        await agregarGastoCombustible(gasto)
 
-      set({
-        gastosCombustible: gastos,
-      })
+        const gastos =
+          await obtenerGastosCombustible()
+
+        set({
+          gastosCombustible: gastos,
+        })
+      } finally {
+        set({ guardando: false })
+      }
     },
 
     editarGastoCombustible: async (
       id,
       gasto
     ) => {
-      await editarGastoCombustible(id, gasto)
+      set({ guardando: true })
 
-      const gastos =
-        await obtenerGastosCombustible()
+      try {
+        await editarGastoCombustible(
+          id,
+          gasto
+        )
 
-      set({
-        gastosCombustible: gastos,
-      })
+        const gastos =
+          await obtenerGastosCombustible()
+
+        set({
+          gastosCombustible: gastos,
+        })
+      } finally {
+        set({ guardando: false })
+      }
     },
 
     eliminarGastoCombustible: async (id) => {
-      await eliminarGastoCombustible(id)
+      set({ eliminando: true })
 
-      const gastos =
-        await obtenerGastosCombustible()
+      try {
+        await eliminarGastoCombustible(id)
 
-      set({
-        gastosCombustible: gastos,
-      })
+        const gastos =
+          await obtenerGastosCombustible()
+
+        set({
+          gastosCombustible: gastos,
+        })
+      } finally {
+        set({ eliminando: false })
+      }
     },
 
     mostrarForm: () => {

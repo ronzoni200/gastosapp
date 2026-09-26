@@ -1,20 +1,28 @@
+import type { GastoCombustible } from "../../types/gastos"
 import { useCombustibleStore } from "../../store/combustibleStore"
+import { obtenerNombrePorUid } from "../../fnFirebase/helperUsuarios"
 
 type Props = {
+  gastos: GastoCombustible[]
   comenzarEditar: (id: string) => void
+  guardando: boolean
+  eliminando: boolean
 }
 
 export default function CombustibleItems({
+  gastos,
   comenzarEditar,
+  guardando,
+  eliminando,
 }: Props) {
-  const {
-    gastosCombustible,
-    eliminarGastoCombustible,
-  } = useCombustibleStore()
+  const eliminarGastoCombustible =
+    useCombustibleStore(
+      (state) => state.eliminarGastoCombustible
+    )
 
   return (
     <div className="grid grid-cols-1 gap-2">
-      {gastosCombustible.map((gasto) => (
+      {gastos.map((gasto) => (
         <div
           key={gasto.id}
           className="rounded-lg border border-gray-200 bg-white px-3 py-2.5 transition"
@@ -36,6 +44,10 @@ export default function CombustibleItems({
               <p className="text-sm sm:text-base font-bold text-gray-900">
                 ${gasto.monto.toLocaleString("es-AR")}
               </p>
+
+              <p className="text-sm text-gray-400">
+                👤 {obtenerNombrePorUid(gasto.usuarioId)}
+              </p>
             </div>
 
             <div className="flex shrink-0 gap-1">
@@ -43,16 +55,21 @@ export default function CombustibleItems({
                 onClick={() =>
                   comenzarEditar(gasto.id)
                 }
-                className="px-2 py-1.5 rounded-md bg-blue-100 hover:bg-blue-200 text-blue-800 text-[10px] sm:text-xs font-medium transition"
+                disabled={
+                  guardando ||
+                  eliminando
+                }
+                className="px-2 py-1.5 rounded-md bg-blue-100 hover:bg-blue-200 text-blue-800 text-[10px] sm:text-xs font-medium transition disabled:opacity-50"
               >
                 Editar
               </button>
 
               <button
                 onClick={() => {
-                  const confirmar = window.confirm(
-                    `¿Querés eliminar el gasto de ${gasto.tipo}?`
-                  )
+                  const confirmar =
+                    window.confirm(
+                      `¿Querés eliminar el gasto de ${gasto.tipo}?`
+                    )
 
                   if (confirmar) {
                     eliminarGastoCombustible(
@@ -60,9 +77,15 @@ export default function CombustibleItems({
                     )
                   }
                 }}
-                className="px-2 py-1.5 rounded-md bg-red-100 hover:bg-red-200 text-red-800 text-[10px] sm:text-xs font-medium transition"
+                disabled={
+                  guardando ||
+                  eliminando
+                }
+                className="px-2 py-1.5 rounded-md bg-red-100 hover:bg-red-200 text-red-800 text-[10px] sm:text-xs font-medium transition disabled:opacity-50"
               >
-                Eliminar
+                {eliminando
+                  ? "Eliminando..."
+                  : "Eliminar"}
               </button>
             </div>
           </div>

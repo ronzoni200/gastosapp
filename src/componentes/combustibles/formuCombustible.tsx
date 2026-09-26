@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react"
+
 import { useCombustibleStore } from "../../store/combustibleStore"
+import { useAuthStore } from "../../store/authStore"
 
 export default function FormuCombustible() {
   const {
@@ -8,10 +10,17 @@ export default function FormuCombustible() {
     agregarGastoCombustible,
     editarGastoCombustible,
     cancelarEdicion,
+    guardando,
   } = useCombustibleStore()
 
+  const usuario = useAuthStore(
+    (state) => state.usuario
+  )
+
   const [monto, setMonto] = useState("")
-  const [tipo, setTipo] = useState<"NAFTA" | "GNC">("NAFTA")
+  const [tipo, setTipo] = useState<"NAFTA" | "GNC">(
+    "NAFTA"
+  )
   const [fecha, setFecha] = useState("")
 
   useEffect(() => {
@@ -37,9 +46,20 @@ export default function FormuCombustible() {
     setFecha("")
   }
 
+  const obtenerPeriodo = (fecha: string) => {
+    const [anio, mes] = fecha.split("-")
+
+    return `${anio}-${mes}`
+  }
+
   const guardarGasto = async () => {
     if (!monto || !fecha) {
       alert("Completá todos los campos")
+      return
+    }
+
+    if (!usuario) {
+      alert("No hay un usuario conectado")
       return
     }
 
@@ -47,11 +67,16 @@ export default function FormuCombustible() {
       monto: Number(monto),
       tipo,
       fecha,
+      periodo: obtenerPeriodo(fecha),
+      usuarioId: usuario.uid,
     }
 
     try {
       if (editandoId) {
-        await editarGastoCombustible(editandoId, gasto)
+        await editarGastoCombustible(
+          editandoId,
+          gasto
+        )
       } else {
         await agregarGastoCombustible(gasto)
       }
@@ -59,8 +84,14 @@ export default function FormuCombustible() {
       limpiarCampos()
       cancelarEdicion()
     } catch (error) {
-      console.error("Error al guardar el gasto:", error)
-      alert("No se pudo guardar el gasto")
+      console.error(
+        "Error al guardar el gasto:",
+        error
+      )
+
+      alert(
+        "No se pudo guardar el gasto"
+      )
     }
   }
 
@@ -86,10 +117,13 @@ export default function FormuCombustible() {
           <input
             type="number"
             value={monto}
-            onChange={(e) => setMonto(e.target.value)}
+            onChange={(e) =>
+              setMonto(e.target.value)
+            }
             placeholder="Ej: 25000"
             min="0"
-            className="w-full border border-gray-300 rounded-lg px-3 py-2.5 outline-none focus:ring-2 focus:ring-blue-500"
+            disabled={guardando}
+            className="w-full border border-gray-300 rounded-lg px-3 py-2.5 outline-none focus:ring-2 focus:ring-blue-500 disabled:bg-gray-100"
           />
         </div>
 
@@ -102,13 +136,21 @@ export default function FormuCombustible() {
             value={tipo}
             onChange={(e) =>
               setTipo(
-                e.target.value as "NAFTA" | "GNC"
+                e.target.value as
+                  | "NAFTA"
+                  | "GNC"
               )
             }
-            className="w-full border border-gray-300 rounded-lg px-3 py-2.5 bg-white outline-none focus:ring-2 focus:ring-blue-500"
+            disabled={guardando}
+            className="w-full border border-gray-300 rounded-lg px-3 py-2.5 bg-white outline-none focus:ring-2 focus:ring-blue-500 disabled:bg-gray-100"
           >
-            <option value="NAFTA">Nafta</option>
-            <option value="GNC">GNC</option>
+            <option value="NAFTA">
+              Nafta
+            </option>
+
+            <option value="GNC">
+              GNC
+            </option>
           </select>
         </div>
 
@@ -120,8 +162,11 @@ export default function FormuCombustible() {
           <input
             type="date"
             value={fecha}
-            onChange={(e) => setFecha(e.target.value)}
-            className="w-full border border-gray-300 rounded-lg px-3 py-2.5 outline-none focus:ring-2 focus:ring-blue-500"
+            onChange={(e) =>
+              setFecha(e.target.value)
+            }
+            disabled={guardando}
+            className="w-full border border-gray-300 rounded-lg px-3 py-2.5 outline-none focus:ring-2 focus:ring-blue-500 disabled:bg-gray-100"
           />
         </div>
       </div>
@@ -129,16 +174,20 @@ export default function FormuCombustible() {
       <div className="flex flex-col sm:flex-row gap-3 mt-5">
         <button
           onClick={guardarGasto}
-          className="w-full sm:w-auto bg-green-600 hover:bg-green-700 text-white font-medium px-5 py-2.5 rounded-lg transition"
+          disabled={guardando}
+          className="w-full sm:w-auto bg-green-600 hover:bg-green-700 text-white font-medium px-5 py-2.5 rounded-lg transition disabled:opacity-50 disabled:cursor-not-allowed"
         >
-          {editandoId
-            ? "Guardar cambios"
-            : "Agregar"}
+          {guardando
+            ? "Guardando..."
+            : editandoId
+              ? "Guardar cambios"
+              : "Agregar"}
         </button>
 
         <button
           onClick={limpiarFormulario}
-          className="w-full sm:w-auto bg-gray-200 hover:bg-gray-300 text-gray-800 font-medium px-5 py-2.5 rounded-lg transition"
+          disabled={guardando}
+          className="w-full sm:w-auto bg-gray-200 hover:bg-gray-300 text-gray-800 font-medium px-5 py-2.5 rounded-lg transition disabled:opacity-50 disabled:cursor-not-allowed"
         >
           Cancelar
         </button>

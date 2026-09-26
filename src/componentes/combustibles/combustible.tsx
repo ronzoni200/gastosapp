@@ -1,5 +1,6 @@
 import { useEffect } from "react"
 import { useCombustibleStore } from "../../store/combustibleStore"
+import { usePeriodoStore } from "../../store/periodoStore"
 import FormuCombustible from "./formuCombustible"
 import CombustibleItems from "./combustibleItems"
 
@@ -10,17 +11,41 @@ export default function Combustible() {
     cargarGastosCombustible,
     mostrarForm,
     comenzarEdicion,
+    cargando,
+    guardando,
+    eliminando,
   } = useCombustibleStore()
+
+  const periodoSeleccionado = usePeriodoStore(
+    (state) => state.periodoSeleccionado
+  )
 
   useEffect(() => {
     cargarGastosCombustible()
   }, [cargarGastosCombustible])
 
-  const total = gastosCombustible.reduce(
+  const gastosDelPeriodo = gastosCombustible.filter(
+    (gasto) =>
+      gasto.periodo === periodoSeleccionado
+  )
+
+  const total = gastosDelPeriodo.reduce(
     (acumulado, gasto) =>
       acumulado + gasto.monto,
     0
   )
+
+  const [anio, mes] = periodoSeleccionado
+    .split("-")
+    .map(Number)
+
+  const nombreMes = new Date(
+    anio,
+    mes - 1,
+    1
+  ).toLocaleDateString("es-AR", {
+    month: "long",
+  })
 
   return (
     <main className="max-w-4xl mx-auto px-4 sm:px-6 pb-8">
@@ -28,6 +53,10 @@ export default function Combustible() {
         <h1 className="text-2xl sm:text-3xl font-bold text-gray-900">
           Combustible
         </h1>
+
+        <p className="text-sm sm:text-base text-gray-500 mt-1 capitalize">
+          {nombreMes} {anio}
+        </p>
 
         <p className="text-sm sm:text-base text-gray-500 mt-1">
           Registrá tus gastos de nafta y GNC
@@ -47,21 +76,32 @@ export default function Combustible() {
       <div className="mb-6">
         <button
           onClick={mostrarForm}
-          className="w-full sm:w-auto bg-green-600 hover:bg-green-700 text-white font-medium px-5 py-2.5 rounded-lg transition"
+          disabled={cargando || guardando || eliminando}
+          className="w-full sm:w-auto bg-green-600 hover:bg-green-700 text-white font-medium px-5 py-2.5 rounded-lg transition disabled:opacity-50 disabled:cursor-not-allowed"
         >
           + Agregar gasto
         </button>
       </div>
 
-      {mostrarFormulario && <FormuCombustible />}
+      {mostrarFormulario && (
+        <FormuCombustible />
+      )}
 
-      {gastosCombustible.length > 0 ? (
+      {cargando ? (
+        <p className="text-center text-gray-500 py-6">
+          Cargando gastos...
+        </p>
+      ) : gastosDelPeriodo.length > 0 ? (
         <CombustibleItems
+          gastos={gastosDelPeriodo}
           comenzarEditar={comenzarEdicion}
+          guardando={guardando}
+          eliminando={eliminando}
         />
       ) : (
         <div className="text-center py-10 text-gray-500">
-          Todavía no hay gastos de combustible.
+          No hay gastos de combustible
+          registrados para este período.
         </div>
       )}
     </main>
