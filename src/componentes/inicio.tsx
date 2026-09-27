@@ -110,43 +110,37 @@ export default function Inicio({
   const gastosFijosDelPeriodo =
     gastosFijos.filter(
       (gasto) =>
-        gasto.periodo ===
-        periodoSeleccionado
+        gasto.periodo === periodoSeleccionado
     )
 
   const ingresosDelPeriodo =
     ingresos.filter(
       (ingreso) =>
-        ingreso.periodo ===
-        periodoSeleccionado
+        ingreso.periodo === periodoSeleccionado
     )
 
   const alimentosDelPeriodo =
     gastosAlimentos.filter(
       (gasto) =>
-        gasto.periodo ===
-        periodoSeleccionado
+        gasto.periodo === periodoSeleccionado
     )
 
   const combustibleDelPeriodo =
     gastosCombustible.filter(
       (gasto) =>
-        gasto.periodo ===
-        periodoSeleccionado
+        gasto.periodo === periodoSeleccionado
     )
 
   const medicamentosDelPeriodo =
     gastosMedicamentos.filter(
       (gasto) =>
-        gasto.periodo ===
-        periodoSeleccionado
+        gasto.periodo === periodoSeleccionado
     )
 
   const otrosDelPeriodo =
     gastosOtros.filter(
       (gasto) =>
-        gasto.periodo ===
-        periodoSeleccionado
+        gasto.periodo === periodoSeleccionado
     )
 
   const totalIngresos =
@@ -162,6 +156,15 @@ export default function Inicio({
         total + gasto.monto,
       0
     )
+
+  const totalFijosPagados =
+    gastosFijosDelPeriodo
+      .filter((gasto) => gasto.pagado)
+      .reduce(
+        (total, gasto) =>
+          total + gasto.monto,
+        0
+      )
 
   const totalAlimentos =
     alimentosDelPeriodo.reduce(
@@ -208,7 +211,12 @@ export default function Inicio({
       )
 
   const disponible =
-    totalIngresos - totalGastos
+    totalIngresos -
+    totalFijosPagados -
+    totalAlimentos -
+    totalCombustible -
+    totalMedicamentos -
+    totalOtros
 
   const formatoMonto = (monto: number) =>
     `$${monto.toLocaleString("es-AR")}`
@@ -233,227 +241,228 @@ export default function Inicio({
   }
 
   return (
-  <main className="w-full max-w-5xl mx-auto px-4 py-6">
+    <main className="w-full max-w-5xl mx-auto px-4 py-6">
 
-    <div className="mb-6">
-      <h1 className="text-3xl sm:text-4xl font-extrabold uppercase tracking-tight text-gray-900 font-[Montserrat]">
-  Gestión del dinero
-</h1>
-    </div>
-
-    {/* Selector de período */}
-
-    <div className="mb-8 flex items-center justify-center gap-3  border rounded p-2 *:shadow-sm bg-slate-200">
-
-      <button
-        onClick={() => cambiarMes(-1)}
-        className="w-9 h-9 rounded-lg bg-white border border-gray-200 shadow-sm hover:bg-gray-50 text-lg"
-      >
-        ←
-      </button>
-
-      <div className="min-w-[160px] text-center">
-        <p className="text-xs text-gray-500">
-          MES
-        </p>
-
-        <p className="text-lg font-semibold text-gray-800 uppercase">
-          {nombreMes} {anio}
-        </p>
+      <div className="mb-6">
+        <h1 className="text-3xl sm:text-4xl font-extrabold uppercase tracking-tight text-gray-900 font-[Montserrat]">
+          Gestión del dinero
+        </h1>
       </div>
 
-      <button
-        onClick={() => cambiarMes(1)}
-        className="w-9 h-9 rounded-lg bg-white border border-gray-200 shadow-sm hover:bg-gray-50 text-lg"
-      >
-        →
-      </button>
+      {/* Selector de período */}
 
-    </div>
+      <div className="mb-8 flex items-center justify-center gap-3 border rounded p-2 *:shadow-sm bg-slate-200">
 
-    {/* RESUMEN */}
+        <button
+          onClick={() => cambiarMes(-1)}
+          className="w-9 h-9 rounded-lg bg-white border border-gray-200 shadow-sm hover:bg-gray-50 text-lg"
+        >
+          ←
+        </button>
 
-    {cargandoResumen ? (
-      <div className="mb-8 bg-white border border-gray-200 rounded-xl shadow-sm p-5 text-center text-gray-500">
-        Cargando resumen...
+        <div className="min-w-[160px] text-center">
+          <p className="text-xs text-gray-500">
+            MES
+          </p>
+
+          <p className="text-lg font-semibold text-gray-800 uppercase">
+            {nombreMes} {anio}
+          </p>
+        </div>
+
+        <button
+          onClick={() => cambiarMes(1)}
+          className="w-9 h-9 rounded-lg bg-white border border-gray-200 shadow-sm hover:bg-gray-50 text-lg"
+        >
+          →
+        </button>
+
       </div>
-    ) : (
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-8 text-center">
 
-        <div className="bg-blue-200 border border-gray-200 rounded-xl p-4 uppercase shadow-sm">
-          <p className="text-l sm:text-sm text-gray-500 uppercase">
+      {/* RESUMEN */}
+
+      {cargandoResumen ? (
+        <div className="mb-8 bg-white border border-gray-200 rounded-xl shadow-sm p-5 text-center text-gray-500">
+          Cargando resumen...
+        </div>
+      ) : (
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-8 text-center">
+
+          <div className="bg-blue-200 border border-gray-200 rounded-xl p-4 uppercase shadow-sm">
+            <p className="text-l sm:text-sm text-gray-500 uppercase">
+              Ingresos
+            </p>
+
+            <p className="text-lg sm:text-xl font-bold text-gray-800 mt-1 text-center">
+              {formatoMonto(totalIngresos)}
+            </p>
+          </div>
+
+          <div className="bg-amber-300 border border-gray-200 rounded-xl p-4 shadow-sm">
+            <p className="text-l sm:text-sm text-gray-500 uppercase">
+              Disponible
+            </p>
+
+            <p className="text-lg sm:text-xl font-bold text-gray-800 mt-1 text-center">
+              {formatoMonto(disponible)}
+            </p>
+          </div>
+
+          <div className="bg-orange-200 border border-gray-200 rounded-xl p-4 shadow-sm">
+            <p className="text-l sm:text-sm text-gray-500 uppercase">
+              Gastos del mes
+            </p>
+
+            <p className="text-lg sm:text-xl font-bold text-gray-800 mt-1 text-center">
+              {formatoMonto(totalGastos)}
+            </p>
+          </div>
+
+          <div className="bg-fuchsia-200 border border-gray-200 rounded-xl p-4 shadow-sm">
+            <p className="text-l sm:text-sm text-gray-500 uppercase">
+              Pendientes
+            </p>
+
+            <p className="text-lg sm:text-xl font-bold text-gray-800 mt-1 text-center">
+              {formatoMonto(totalPendiente)}
+            </p>
+          </div>
+
+        </div>
+      )}
+
+      {/* CATEGORÍAS */}
+
+      <div className="flex flex-wrap justify-center gap-3">
+
+        {/* INGRESOS */}
+
+        <button
+          onClick={abrirIngresos}
+          className="w-[calc(50%-6px)] sm:w-auto min-w-[145px] bg-green-100 border border-gray-200 rounded-xl px-4 py-4 text-center shadow-sm hover:shadow-md hover:border-green-300 transition"
+        >
+          <div className="flex items-center justify-center gap-2 mb-2">
+            <span className="text-2xl">
+              💵
+            </span>
+
+            <span className="text-sm font-bold text-green-700">
+              {formatoMonto(totalIngresos)}
+            </span>
+          </div>
+
+          <h2 className="text-base font-semibold text-gray-800 uppercase">
             Ingresos
-          </p>
+          </h2>
+        </button>
 
-          <p className="text-lg sm:text-xl font-bold text-gray-800 mt-1 text-center">
-            {formatoMonto(totalIngresos)}
-          </p>
-        </div>
+        {/* MENSUALES */}
 
-        <div className="bg-orange-200 border border-gray-200 rounded-xl p-4 shadow-sm">
-          <p className="text-l sm:text-sm text-gray-500 uppercase ">
-            Gastos del mes
-          </p>
+        <button
+          onClick={abrirMensuales}
+          className="w-[calc(50%-6px)] sm:w-auto min-w-[145px] bg-white border border-gray-200 rounded-xl px-4 py-4 text-center shadow-sm hover:shadow-md hover:border-blue-300 transition"
+        >
+          <div className="flex items-center justify-center gap-2 mb-2">
+            <span className="text-2xl">
+              📅
+            </span>
 
-          <p className="text-lg sm:text-xl font-bold text-gray-800 mt-1 text-center">
-            {formatoMonto(totalGastos)}
-          </p>
-        </div>
+            <span className="text-sm font-bold text-gray-700">
+              {formatoMonto(totalFijos)}
+            </span>
+          </div>
 
-        <div className="bg-fuchsia-200 border border-gray-200 rounded-xl p-4 shadow-sm">
-          <p className="text-l sm:text-sm text-gray-500 uppercase">
-            pendientes
-          </p>
+          <h2 className="text-base font-semibold text-gray-800 uppercase">
+            Mensuales
+          </h2>
+        </button>
 
-          <p className="text-lg sm:text-xl font-bold text-gray-800 mt-1 text-center">
-            {formatoMonto(totalPendiente)}
-          </p>
-        </div>
+        {/* ALIMENTOS */}
 
-        <div className="bg-amber-300 border border-gray-200 rounded-xl p-4 shadow-sm">
-          <p className="text-l sm:text-sm text-gray-500 uppercase">
-            Disponible
-          </p>
+        <button
+          onClick={abrirAlimentos}
+          className="w-[calc(50%-6px)] sm:w-auto min-w-[145px] bg-white border border-gray-200 rounded-xl px-4 py-4 text-center shadow-sm hover:shadow-md hover:border-blue-300 transition"
+        >
+          <div className="flex items-center justify-center gap-2 mb-2">
+            <span className="text-2xl">
+              🛒
+            </span>
 
-          <p className="text-lg sm:text-xl font-bold text-gray-800 mt-1 text-center">
-            {formatoMonto(disponible)}
-          </p>
-        </div>
+            <span className="text-sm font-bold text-gray-700">
+              {formatoMonto(totalAlimentos)}
+            </span>
+          </div>
+
+          <h2 className="text-base font-semibold text-gray-800 uppercase">
+            Alimentos
+          </h2>
+        </button>
+
+        {/* COMBUSTIBLE */}
+
+        <button
+          onClick={abrirCombustible}
+          className="w-[calc(50%-6px)] sm:w-auto min-w-[145px] bg-white border border-gray-200 rounded-xl px-4 py-4 text-center shadow-sm hover:shadow-md hover:border-blue-300 transition"
+        >
+          <div className="flex items-center justify-center gap-2 mb-2">
+            <span className="text-2xl">
+              ⛽
+            </span>
+
+            <span className="text-sm font-bold text-gray-700">
+              {formatoMonto(totalCombustible)}
+            </span>
+          </div>
+
+          <h2 className="text-base font-semibold text-gray-800 uppercase">
+            Combustible
+          </h2>
+        </button>
+
+        {/* MEDICAMENTOS */}
+
+        <button
+          onClick={abrirMedicamentos}
+          className="w-[calc(50%-6px)] sm:w-auto min-w-[145px] bg-white border border-gray-200 rounded-xl px-4 py-4 text-center shadow-sm hover:shadow-md hover:border-blue-300 transition"
+        >
+          <div className="flex items-center justify-center gap-2 mb-2">
+            <span className="text-2xl">
+              💊
+            </span>
+
+            <span className="text-sm font-bold text-gray-700">
+              {formatoMonto(totalMedicamentos)}
+            </span>
+          </div>
+
+          <h2 className="text-base font-semibold text-gray-800 uppercase">
+            Medicamentos
+          </h2>
+        </button>
+
+        {/* OTROS */}
+
+        <button
+          onClick={abrirOtros}
+          className="w-[calc(50%-6px)] sm:w-auto min-w-[145px] bg-white border border-gray-200 rounded-xl px-4 py-4 text-center shadow-sm hover:shadow-md hover:border-blue-300 transition"
+        >
+          <div className="flex items-center justify-center gap-2 mb-2">
+            <span className="text-2xl">
+              📦
+            </span>
+
+            <span className="text-sm font-bold text-gray-700">
+              {formatoMonto(totalOtros)}
+            </span>
+          </div>
+
+          <h2 className="text-base font-semibold text-gray-800 uppercase">
+            Otros
+          </h2>
+        </button>
 
       </div>
-    )}
 
-    {/* CATEGORÍAS */}
-
-    <div className="flex flex-wrap justify-center gap-3">
-
-  {/* INGRESOS */}
-  <button
-    onClick={abrirIngresos}
-    className="w-[calc(50%-6px)] sm:w-auto min-w-[145px] bg-green-100 border border-gray-200 rounded-xl px-4 py-4 text-center shadow-sm hover:shadow-md hover:border-green-300 transition"
-  >
-    <div className="flex items-center justify-center gap-2 mb-2">
-      <span className="text-2xl">
-        💵
-      </span>
-
-      <span className="text-sm font-bold text-green-700">
-        {formatoMonto(totalIngresos)}
-      </span>
-    </div>
-
-    <h2 className="text-base font-semibold text-gray-800 uppercase">
-      Ingresos
-    </h2>
-  </button>
-
-
-  {/* MENSUALES */}
-  <button
-    onClick={abrirMensuales}
-    className="w-[calc(50%-6px)] sm:w-auto min-w-[145px] bg-white border border-gray-200 rounded-xl px-4 py-4 text-center shadow-sm hover:shadow-md hover:border-blue-300 transition"
-  >
-    <div className="flex items-center justify-center gap-2 mb-2">
-      <span className="text-2xl">
-        📅
-      </span>
-
-      <span className="text-sm font-bold text-gray-700">
-        {formatoMonto(totalFijos)}
-      </span>
-    </div>
-
-    <h2 className="text-base font-semibold text-gray-800 uppercase">
-      Mensuales
-    </h2>
-  </button>
-
-
-  {/* ALIMENTOS */}
-  <button
-    onClick={abrirAlimentos}
-    className="w-[calc(50%-6px)] sm:w-auto min-w-[145px] bg-white border border-gray-200 rounded-xl px-4 py-4 text-center shadow-sm hover:shadow-md hover:border-blue-300 transition"
-  >
-    <div className="flex items-center justify-center gap-2 mb-2">
-      <span className="text-2xl">
-        🛒
-      </span>
-
-      <span className="text-sm font-bold text-gray-700">
-        {formatoMonto(totalAlimentos)}
-      </span>
-    </div>
-
-    <h2 className="text-base font-semibold text-gray-800 uppercase">
-      Alimentos
-    </h2>
-  </button>
-
-
-  {/* COMBUSTIBLE */}
-  <button
-    onClick={abrirCombustible}
-    className="w-[calc(50%-6px)] sm:w-auto min-w-[145px] bg-white border border-gray-200 rounded-xl px-4 py-4 text-center shadow-sm hover:shadow-md hover:border-blue-300 transition"
-  >
-    <div className="flex items-center justify-center gap-2 mb-2">
-      <span className="text-2xl">
-        ⛽
-      </span>
-
-      <span className="text-sm font-bold text-gray-700">
-        {formatoMonto(totalCombustible)}
-      </span>
-    </div>
-
-    <h2 className="text-base font-semibold text-gray-800 uppercase">
-      Combustible
-    </h2>
-  </button>
-
-
-  {/* MEDICAMENTOS */}
-  <button
-    onClick={abrirMedicamentos}
-    className="w-[calc(50%-6px)] sm:w-auto min-w-[145px] bg-white border border-gray-200 rounded-xl px-4 py-4 text-center shadow-sm hover:shadow-md hover:border-blue-300 transition"
-  >
-    <div className="flex items-center justify-center gap-2 mb-2">
-      <span className="text-2xl">
-        💊
-      </span>
-
-      <span className="text-sm font-bold text-gray-700">
-        {formatoMonto(totalMedicamentos)}
-      </span>
-    </div>
-
-    <h2 className="text-base font-semibold text-gray-800 uppercase">
-      Medicamentos
-    </h2>
-  </button>
-
-
-  {/* OTROS */}
-  <button
-    onClick={abrirOtros}
-    className="w-[calc(50%-6px)] sm:w-auto min-w-[145px] bg-white border border-gray-200 rounded-xl px-4 py-4 text-center shadow-sm hover:shadow-md hover:border-blue-300 transition"
-  >
-    <div className="flex items-center justify-center gap-2 mb-2">
-      <span className="text-2xl">
-        📦
-      </span>
-
-      <span className="text-sm font-bold text-gray-700">
-        {formatoMonto(totalOtros)}
-      </span>
-    </div>
-
-    <h2 className="text-base font-semibold text-gray-800 uppercase">
-      Otros
-    </h2>
-  </button>
-
-</div>
-
-  </main>
-)
+    </main>
+  )
 }

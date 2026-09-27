@@ -28,6 +28,9 @@ export default function OtrosItems({
           key={gasto.id}
           className="rounded-lg border border-gray-200 bg-white px-3 py-2.5 transition"
         >
+          <h3 className="font-semibold text-center text-l sm:text-base text-gray-800 mr-2 uppercase truncate">
+                  {gasto.detalle}
+                </h3>
           <div className="flex items-center justify-between gap-2">
             <div className="min-w-0 flex-1">
               <div className="flex items-center gap-2 min-w-0">
@@ -41,9 +44,7 @@ export default function OtrosItems({
 
               <div className="flex">
 
-                <h3 className="font-semibold text-l sm:text-base text-gray-800 mr-2 uppercase truncate">
-                  {gasto.detalle}
-                </h3>
+                
 
                 <p className=" text-l sm:text-base font-bold text-orange-600">
                   ${gasto.monto.toLocaleString("es-AR")}

@@ -51,11 +51,14 @@ return (
         key={ingreso.id}
         className="bg-white border border-gray-200 rounded-lg px-3 py-2 transition"
       >
+        <h3 className="font-semibold text-center text-l sm:text-base text-gray-800 mr-2 uppercase truncate">
+          {ingreso.detalle}  
+        </h3>
 
-        <div className="flex items-center justify-between gap-2">
+        <div className="flex items-center justify-between">
 
           {/* Información */}
-          <div className="flex flex-col gap-2 min-w-0 flex-1">
+          <div className="flex flex-col min-w-0 flex-1">
 
             <p className="text-sm text-gray-500">
                 {ingreso.fecha}
@@ -63,9 +66,7 @@ return (
 
             <div className="flex">
 
-               <h3 className="font-semibold text-l sm:text-base text-gray-800 mr-2 uppercase truncate">
-                {ingreso.detalle}  
-              </h3>
+               
 
               {/* Monto */}
               <p className=" text-l sm:text-base font-bold text-orange-600">

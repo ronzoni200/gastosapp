@@ -37,15 +37,18 @@ export default function FijosItems({
                 : "bg-white border-gray-200"
             }`}
           >
+
+            <h3 className="font-semibold text-center text-sm sm:text-base text-gray-800 truncate uppercase">
+                    {gasto.nombre}
+                  </h3>
+
             <div className="flex items-center justify-between gap-2">
 
               {/* Información */}
               <div className="flex items-center gap-2 min-w-0 flex-1">
 
                 <div className="min-w-0">
-                  <h3 className="font-semibold text-sm sm:text-base text-gray-800 truncate uppercase">
-                    {gasto.nombre}
-                  </h3>
+                  
 
                   <p className="text-sm sm:text-base font-bold text-gray-900">
                     ${gasto.monto.toLocaleString("es-AR")}
