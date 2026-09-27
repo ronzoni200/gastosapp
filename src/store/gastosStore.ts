@@ -1,43 +1,21 @@
 import { create } from "zustand"
 
-import type { GastoFijo, PagoMensual } from "../types/gastos"
+import type { GastoFijo } from "../types/gastos"
 
 import {
   obtenerGastosFijos,
-  obtenerPagoMensual,
   agregarGastoFijo as agregarGastoFijoFirebase,
   editarGastoFijo as editarGastoFijoFirebase,
   eliminarGastoFijo as eliminarGastoFijoFirebase,
-  obtenerPagosMensuales,
-  agregarPagoMensual as agregarPagoMensualFirebase,
-  editarPagoMensual as editarPagoMensualFirebase,
 } from "../fnFirebase/helper"
 
 type GastosState = {
-  // =========================
-  // DATOS
-  // =========================
-
   gastosFijos: GastoFijo[]
-  pagosMensuales: PagoMensual[]
-
-  // =========================
-  // ESTADO DE LA INTERFAZ
-  // =========================
 
   mostrarFormulario: boolean
   editandoId: string | null
 
-  // =========================
-  // CARGAR DATOS
-  // =========================
-
   cargarGastosFijos: () => Promise<void>
-  cargarPagosMensuales: () => Promise<void>
-
-  // =========================
-  // GASTOS FIJOS
-  // =========================
 
   agregarGastoFijo: (
     gasto: Omit<GastoFijo, "id">
@@ -52,28 +30,10 @@ type GastosState = {
     id: string
   ) => Promise<void>
 
-  // =========================
-  // PAGOS MENSUALES
-  // =========================
-
-  agregarPagoMensual: (
-    pago: Omit<PagoMensual, "id">
-  ) => Promise<void>
-
-  editarPagoMensual: (
-    id: string,
-    pago: Partial<Omit<PagoMensual, "id">>
-  ) => Promise<void>
-
   cambiarEstadoGastoFijo: (
-    gastoFijoId: string,
-    periodo: string,
+    id: string,
     pagado: boolean
   ) => Promise<void>
-
-  // =========================
-  // FORMULARIO
-  // =========================
 
   mostrarForm: () => void
   ocultarForm: () => void
@@ -82,19 +42,10 @@ type GastosState = {
 }
 
 export const useGastosStore = create<GastosState>((set) => ({
-  // =========================
-  // ESTADO INICIAL
-  // =========================
-
   gastosFijos: [],
-  pagosMensuales: [],
 
   mostrarFormulario: false,
   editandoId: null,
-
-  // =========================
-  // CARGAR DATOS
-  // =========================
 
   cargarGastosFijos: async () => {
     const gastos = await obtenerGastosFijos()
@@ -103,18 +54,6 @@ export const useGastosStore = create<GastosState>((set) => ({
       gastosFijos: gastos,
     })
   },
-
-  cargarPagosMensuales: async () => {
-    const pagos = await obtenerPagosMensuales()
-
-    set({
-      pagosMensuales: pagos,
-    })
-  },
-
-  // =========================
-  // GASTOS FIJOS
-  // =========================
 
   agregarGastoFijo: async (gasto) => {
     const nuevoGasto =
@@ -153,92 +92,37 @@ export const useGastosStore = create<GastosState>((set) => ({
     }))
   },
 
-  // =========================
-  // PAGOS MENSUALES
-  // =========================
+  cambiarEstadoGastoFijo: async (
+    id,
+    pagado
+  ) => {
+    const gasto = useGastosStore
+      .getState()
+      .gastosFijos.find(
+        (item) => item.id === id
+      )
 
-  agregarPagoMensual: async (pago) => {
-    const nuevoPago =
-      await agregarPagoMensualFirebase(pago)
+    if (!gasto) {
+      return
+    }
 
-    set((state) => ({
-      pagosMensuales: [
-        ...state.pagosMensuales,
-        nuevoPago,
-      ],
-    }))
-  },
-
-  editarPagoMensual: async (id, pago) => {
-    await editarPagoMensualFirebase(
-      id,
-      pago
-    )
+    await editarGastoFijoFirebase(id, {
+      ...gasto,
+      pagado,
+    })
 
     set((state) => ({
-      pagosMensuales: state.pagosMensuales.map(
+      gastosFijos: state.gastosFijos.map(
         (item) =>
           item.id === id
             ? {
                 ...item,
-                ...pago,
+                pagado,
               }
             : item
       ),
     }))
   },
-
-  cambiarEstadoGastoFijo: async (
-    gastoFijoId,
-    periodo,
-    pagado
-  ) => {
-    const pagoExistente =
-      await obtenerPagoMensual(
-        gastoFijoId,
-        periodo
-      )
-
-    if (pagoExistente) {
-      await editarPagoMensualFirebase(
-        pagoExistente.id,
-        { pagado }
-      )
-
-      set((state) => ({
-        pagosMensuales:
-          state.pagosMensuales.map(
-            (pago) =>
-              pago.id === pagoExistente.id
-                ? {
-                    ...pago,
-                    pagado,
-                  }
-                : pago
-          ),
-      }))
-
-      return
-    }
-
-    const nuevoPago =
-      await agregarPagoMensualFirebase({
-        gastoFijoId,
-        periodo,
-        pagado,
-      })
-
-    set((state) => ({
-      pagosMensuales: [
-        ...state.pagosMensuales,
-        nuevoPago,
-      ],
-    }))
-  },
-
-  // =========================
-  // FORMULARIO
-  // =========================
 
   mostrarForm: () => {
     set({

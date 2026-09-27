@@ -15,6 +15,10 @@ type OtrosStore = {
   mostrarFormulario: boolean
   editandoId: string | null
 
+  cargando: boolean
+  guardando: boolean
+  eliminando: boolean
+
   cargarGastosOtros: () => Promise<void>
 
   agregarGastoOtro: (
@@ -44,49 +48,80 @@ export const useOtrosStore =
     mostrarFormulario: false,
     editandoId: null,
 
-    cargarGastosOtros: async () => {
-      const gastos =
-        await obtenerGastosOtros()
+    cargando: false,
+    guardando: false,
+    eliminando: false,
 
-      set({
-        gastosOtros: gastos,
-      })
+    cargarGastosOtros: async () => {
+      set({ cargando: true })
+
+      try {
+        const gastos =
+          await obtenerGastosOtros()
+
+        set({
+          gastosOtros: gastos,
+        })
+      } finally {
+        set({ cargando: false })
+      }
     },
 
     agregarGastoOtro: async (gasto) => {
-      await agregarGastoOtro(gasto)
+      set({ guardando: true })
 
-      const gastos =
-        await obtenerGastosOtros()
+      try {
+        await agregarGastoOtro(gasto)
 
-      set({
-        gastosOtros: gastos,
-      })
+        const gastos =
+          await obtenerGastosOtros()
+
+        set({
+          gastosOtros: gastos,
+        })
+      } finally {
+        set({ guardando: false })
+      }
     },
 
     editarGastoOtro: async (
       id,
       gasto
     ) => {
-      await editarGastoOtro(id, gasto)
+      set({ guardando: true })
 
-      const gastos =
-        await obtenerGastosOtros()
+      try {
+        await editarGastoOtro(
+          id,
+          gasto
+        )
 
-      set({
-        gastosOtros: gastos,
-      })
+        const gastos =
+          await obtenerGastosOtros()
+
+        set({
+          gastosOtros: gastos,
+        })
+      } finally {
+        set({ guardando: false })
+      }
     },
 
     eliminarGastoOtro: async (id) => {
-      await eliminarGastoOtro(id)
+      set({ eliminando: true })
 
-      const gastos =
-        await obtenerGastosOtros()
+      try {
+        await eliminarGastoOtro(id)
 
-      set({
-        gastosOtros: gastos,
-      })
+        const gastos =
+          await obtenerGastosOtros()
+
+        set({
+          gastosOtros: gastos,
+        })
+      } finally {
+        set({ eliminando: false })
+      }
     },
 
     mostrarForm: () => {

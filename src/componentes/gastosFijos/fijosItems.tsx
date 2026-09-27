@@ -1,4 +1,4 @@
-import { obtenerPeriodoActual } from "../../utils/periodo"
+import { usePeriodoStore } from "../../store/periodoStore"
 import { useGastosStore } from "../../store/gastosStore"
 
 type Props = {
@@ -10,31 +10,23 @@ export default function FijosItems({
 }: Props) {
   const {
     gastosFijos,
-    pagosMensuales,
     cambiarEstadoGastoFijo,
     eliminarGastoFijo,
   } = useGastosStore()
 
-  const periodo = obtenerPeriodoActual()
+  const periodoSeleccionado = usePeriodoStore(
+    (state) => state.periodoSeleccionado
+  )
 
-  const periodoActual = `${periodo.anio}-${String(
-    periodo.mes
-  ).padStart(2, "0")}`
-
-  const obtenerEstadoPago = (gastoFijoId: string) => {
-    const pago = pagosMensuales.find(
-      (item) =>
-        item.gastoFijoId === gastoFijoId &&
-        item.periodo === periodoActual
-    )
-
-    return pago?.pagado ?? false
-  }
+  const gastosDelPeriodo = gastosFijos.filter(
+    (gasto) =>
+      gasto.periodo === periodoSeleccionado
+  )
 
   return (
     <div className="grid grid-cols-1 gap-2">
-      {gastosFijos.map((gasto) => {
-        const pagado = obtenerEstadoPago(gasto.id)
+      {gastosDelPeriodo.map((gasto) => {
+        const pagado = gasto.pagado
 
         return (
           <div
@@ -67,7 +59,9 @@ export default function FijosItems({
                       : "bg-red-200 text-red-800"
                   }`}
                 >
-                  {pagado ? "Pagado" : "Pendiente"}
+                  {pagado
+                    ? "Pagado"
+                    : "Pendiente"}
                 </span>
               </div>
 
@@ -79,7 +73,6 @@ export default function FijosItems({
                   onClick={() =>
                     cambiarEstadoGastoFijo(
                       gasto.id,
-                      periodoActual,
                       !pagado
                     )
                   }
@@ -89,7 +82,9 @@ export default function FijosItems({
                       : "bg-green-100 hover:bg-green-200 text-green-800"
                   }`}
                 >
-                  {pagado ? "Pend." : "Pagado"}
+                  {pagado
+                    ? "Pend."
+                    : "Pagado"}
                 </button>
 
                 {/* Editar */}
@@ -105,12 +100,15 @@ export default function FijosItems({
                 {/* Eliminar */}
                 <button
                   onClick={() => {
-                    const confirmar = window.confirm(
-                      `¿Querés eliminar "${gasto.nombre}"?`
-                    )
+                    const confirmar =
+                      window.confirm(
+                        `¿Querés eliminar "${gasto.nombre}"?`
+                      )
 
                     if (confirmar) {
-                      eliminarGastoFijo(gasto.id)
+                      eliminarGastoFijo(
+                        gasto.id
+                      )
                     }
                   }}
                   className="px-2 py-1.5 rounded-md bg-red-100 hover:bg-red-200 text-red-800 text-[10px] sm:text-xs font-medium transition"

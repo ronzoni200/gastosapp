@@ -8,6 +8,7 @@ import {
 } from "firebase/firestore"
 
 import { db } from "../config/firebase"
+
 import type { GastoOtro } from "../types/gastos"
 
 const gastosOtrosRef = collection(
@@ -21,16 +22,31 @@ export const obtenerGastosOtros =
       gastosOtrosRef
     )
 
-    return snapshot.docs.map((documento) => ({
-      id: documento.id,
-      ...documento.data(),
-    })) as GastoOtro[]
+    return snapshot.docs.map((documento) => {
+      const data = documento.data()
+
+      const fecha = data.fecha as string
+
+      return {
+        id: documento.id,
+        monto: data.monto,
+        detalle: data.detalle,
+        fecha,
+        periodo:
+          data.periodo ||
+          fecha.substring(0, 7),
+        usuarioId: data.usuarioId || "",
+      }
+    })
   }
 
 export const agregarGastoOtro = async (
   gasto: Omit<GastoOtro, "id">
 ) => {
-  await addDoc(gastosOtrosRef, gasto)
+  await addDoc(
+    gastosOtrosRef,
+    gasto
+  )
 }
 
 export const editarGastoOtro = async (

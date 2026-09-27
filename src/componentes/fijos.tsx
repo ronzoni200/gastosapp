@@ -1,5 +1,6 @@
 import { useEffect } from "react"
 import { useGastosStore } from "../store/gastosStore"
+import { usePeriodoStore } from "../store/periodoStore"
 import BtnAgregarGasto from "./gastosFijos/btnAgregarGasto"
 import FormuGastoFijo from "./gastosFijos/formuGastoFijo"
 import FijosItems from "./gastosFijos/fijosItems"
@@ -17,10 +18,6 @@ export default function Fijos() {
     (state) => state.cargarGastosFijos
   )
 
-  const cargarPagosMensuales = useGastosStore(
-    (state) => state.cargarPagosMensuales
-  )
-
   const mostrarForm = useGastosStore(
     (state) => state.mostrarForm
   )
@@ -29,15 +26,20 @@ export default function Fijos() {
     (state) => state.comenzarEdicion
   )
 
+  const periodoSeleccionado = usePeriodoStore(
+    (state) => state.periodoSeleccionado
+  )
+
   useEffect(() => {
     cargarGastosFijos()
-    cargarPagosMensuales()
-  }, [
-    cargarGastosFijos,
-    cargarPagosMensuales,
-  ])
+  }, [cargarGastosFijos])
 
-  const totalGastosFijos = gastosFijos.reduce(
+  const gastosDelPeriodo = gastosFijos.filter(
+    (gasto) =>
+      gasto.periodo === periodoSeleccionado
+  )
+
+  const totalGastosFijos = gastosDelPeriodo.reduce(
     (total, gasto) => total + gasto.monto,
     0
   )

@@ -1,20 +1,29 @@
+import type { GastoOtro } from "../../types/gastos"
+
 import { useOtrosStore } from "../../store/otrosStore"
+import { obtenerNombrePorUid } from "../../fnFirebase/helperUsuarios"
 
 type Props = {
+  gastos: GastoOtro[]
   comenzarEditar: (id: string) => void
+  guardando: boolean
+  eliminando: boolean
 }
 
 export default function OtrosItems({
+  gastos,
   comenzarEditar,
+  guardando,
+  eliminando,
 }: Props) {
-  const {
-    gastosOtros,
-    eliminarGastoOtro,
-  } = useOtrosStore()
+  const eliminarGastoOtro =
+    useOtrosStore(
+      (state) => state.eliminarGastoOtro
+    )
 
   return (
     <div className="grid grid-cols-1 gap-2">
-      {gastosOtros.map((gasto) => (
+      {gastos.map((gasto) => (
         <div
           key={gasto.id}
           className="rounded-lg border border-gray-200 bg-white px-3 py-2.5 transition"
@@ -36,6 +45,10 @@ export default function OtrosItems({
               <p className="text-sm sm:text-base font-bold text-gray-900">
                 ${gasto.monto.toLocaleString("es-AR")}
               </p>
+
+              <p className="text-sm text-gray-400">
+                👤 {obtenerNombrePorUid(gasto.usuarioId)}
+              </p>
             </div>
 
             <div className="flex shrink-0 gap-1">
@@ -43,7 +56,11 @@ export default function OtrosItems({
                 onClick={() =>
                   comenzarEditar(gasto.id)
                 }
-                className="px-2 py-1.5 rounded-md bg-blue-100 hover:bg-blue-200 text-blue-800 text-[10px] sm:text-xs font-medium transition"
+                disabled={
+                  guardando ||
+                  eliminando
+                }
+                className="px-2 py-1.5 rounded-md bg-blue-100 hover:bg-blue-200 text-blue-800 text-[10px] sm:text-xs font-medium transition disabled:opacity-50"
               >
                 Editar
               </button>
@@ -52,16 +69,24 @@ export default function OtrosItems({
                 onClick={() => {
                   const confirmar =
                     window.confirm(
-                      `¿Querés eliminar "${gasto.detalle}"?`
+                      `¿Querés eliminar el gasto "${gasto.detalle}"?`
                     )
 
                   if (confirmar) {
-                    eliminarGastoOtro(gasto.id)
+                    eliminarGastoOtro(
+                      gasto.id
+                    )
                   }
                 }}
-                className="px-2 py-1.5 rounded-md bg-red-100 hover:bg-red-200 text-red-800 text-[10px] sm:text-xs font-medium transition"
+                disabled={
+                  guardando ||
+                  eliminando
+                }
+                className="px-2 py-1.5 rounded-md bg-red-100 hover:bg-red-200 text-red-800 text-[10px] sm:text-xs font-medium transition disabled:opacity-50"
               >
-                Eliminar
+                {eliminando
+                  ? "Eliminando..."
+                  : "Eliminar"}
               </button>
             </div>
           </div>

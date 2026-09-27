@@ -2,6 +2,10 @@ export type GastoFijo = {
   id: string
   nombre: string
   monto: number
+  fecha: string
+  periodo: string
+  usuarioId: string
+  pagado: boolean
 }
 
 export type GastoAlimento = {
@@ -36,6 +40,8 @@ export type GastoOtro = {
   monto: number
   detalle: string
   fecha: string
+  periodo: string
+  usuarioId: string
 }
 
 export type Periodo = {
@@ -43,12 +49,6 @@ export type Periodo = {
   mes: number
 }
 
-export type PagoMensual = {
-  id: string
-  gastoFijoId: string
-  periodo: string // "2026-09"
-  pagado: boolean
-}
 
 export type Usuario = {
   id: string

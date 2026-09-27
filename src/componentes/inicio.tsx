@@ -1,4 +1,12 @@
+import { useEffect, useState } from "react"
+
 import { usePeriodoStore } from "../store/periodoStore"
+import { useGastosStore } from "../store/gastosStore"
+import { useIngresosStore } from "../store/ingresosStore"
+import { useAlimentosStore } from "../store/alimentosStore"
+import { useCombustibleStore } from "../store/combustibleStore"
+import { useMedicamentosStore } from "../store/medicamentosStore"
+import { useOtrosStore } from "../store/otrosStore"
 
 type Props = {
   abrirMensuales: () => void
@@ -25,7 +33,43 @@ export default function Inicio({
     (state) => state.cambiarPeriodo
   )
 
-  const [anio, mes] = periodoSeleccionado.split("-").map(Number)
+  const {
+    gastosFijos,
+    cargarGastosFijos,
+  } = useGastosStore()
+
+  const {
+    ingresos,
+    cargarIngresos,
+  } = useIngresosStore()
+
+  const {
+    gastosAlimentos,
+    cargarGastosAlimentos,
+  } = useAlimentosStore()
+
+  const {
+    gastosCombustible,
+    cargarGastosCombustible,
+  } = useCombustibleStore()
+
+  const {
+    gastosMedicamentos,
+    cargarGastosMedicamentos,
+  } = useMedicamentosStore()
+
+  const {
+    gastosOtros,
+    cargarGastosOtros,
+  } = useOtrosStore()
+
+  const [cargandoResumen, setCargandoResumen] =
+    useState(true)
+
+  const [anio, mes] =
+    periodoSeleccionado
+      .split("-")
+      .map(Number)
 
   const nombreMes = new Date(
     anio,
@@ -35,6 +79,140 @@ export default function Inicio({
     month: "long",
   })
 
+  useEffect(() => {
+    const cargarResumen = async () => {
+      setCargandoResumen(true)
+
+      try {
+        await Promise.all([
+          cargarGastosFijos(),
+          cargarIngresos(),
+          cargarGastosAlimentos(),
+          cargarGastosCombustible(),
+          cargarGastosMedicamentos(),
+          cargarGastosOtros(),
+        ])
+      } finally {
+        setCargandoResumen(false)
+      }
+    }
+
+    cargarResumen()
+  }, [
+    cargarGastosFijos,
+    cargarIngresos,
+    cargarGastosAlimentos,
+    cargarGastosCombustible,
+    cargarGastosMedicamentos,
+    cargarGastosOtros,
+  ])
+
+  const gastosFijosDelPeriodo =
+    gastosFijos.filter(
+      (gasto) =>
+        gasto.periodo ===
+        periodoSeleccionado
+    )
+
+  const ingresosDelPeriodo =
+    ingresos.filter(
+      (ingreso) =>
+        ingreso.periodo ===
+        periodoSeleccionado
+    )
+
+  const alimentosDelPeriodo =
+    gastosAlimentos.filter(
+      (gasto) =>
+        gasto.periodo ===
+        periodoSeleccionado
+    )
+
+  const combustibleDelPeriodo =
+    gastosCombustible.filter(
+      (gasto) =>
+        gasto.periodo ===
+        periodoSeleccionado
+    )
+
+  const medicamentosDelPeriodo =
+    gastosMedicamentos.filter(
+      (gasto) =>
+        gasto.periodo ===
+        periodoSeleccionado
+    )
+
+  const otrosDelPeriodo =
+    gastosOtros.filter(
+      (gasto) =>
+        gasto.periodo ===
+        periodoSeleccionado
+    )
+
+  const totalIngresos =
+    ingresosDelPeriodo.reduce(
+      (total, ingreso) =>
+        total + ingreso.monto,
+      0
+    )
+
+  const totalFijos =
+    gastosFijosDelPeriodo.reduce(
+      (total, gasto) =>
+        total + gasto.monto,
+      0
+    )
+
+  const totalAlimentos =
+    alimentosDelPeriodo.reduce(
+      (total, gasto) =>
+        total + gasto.monto,
+      0
+    )
+
+  const totalCombustible =
+    combustibleDelPeriodo.reduce(
+      (total, gasto) =>
+        total + gasto.monto,
+      0
+    )
+
+  const totalMedicamentos =
+    medicamentosDelPeriodo.reduce(
+      (total, gasto) =>
+        total + gasto.monto,
+      0
+    )
+
+  const totalOtros =
+    otrosDelPeriodo.reduce(
+      (total, gasto) =>
+        total + gasto.monto,
+      0
+    )
+
+  const totalGastos =
+    totalFijos +
+    totalAlimentos +
+    totalCombustible +
+    totalMedicamentos +
+    totalOtros
+
+  const totalPendiente =
+    gastosFijosDelPeriodo
+      .filter((gasto) => !gasto.pagado)
+      .reduce(
+        (total, gasto) =>
+          total + gasto.monto,
+        0
+      )
+
+  const disponible =
+    totalIngresos - totalGastos
+
+  const formatoMonto = (monto: number) =>
+    `$${monto.toLocaleString("es-AR")}`
+
   const cambiarMes = (cantidad: number) => {
     const fecha = new Date(
       anio,
@@ -42,7 +220,9 @@ export default function Inicio({
       1
     )
 
-    const nuevoAnio = fecha.getFullYear()
+    const nuevoAnio =
+      fecha.getFullYear()
+
     const nuevoMes = String(
       fecha.getMonth() + 1
     ).padStart(2, "0")
@@ -53,128 +233,184 @@ export default function Inicio({
   }
 
   return (
-    <main className="w-full max-w-5xl mx-auto px-4 py-6">
+  <main className="w-full max-w-5xl mx-auto px-4 py-6">
 
-      <div className="mb-6">
-        <h1 className="text-3xl font-bold text-gray-800">
-          Mis gastos
-        </h1>
+    <div className="mb-6">
+      <h1 className="text-3xl font-bold text-gray-800">
+        Mis gastos
+      </h1>
 
-        <p className="text-gray-500 mt-1">
-          Elegí una categoría para administrar tus gastos.
+      <p className="text-gray-500 mt-1">
+        Resumen y administración de tus gastos.
+      </p>
+    </div>
+
+    {/* Selector de período */}
+
+    <div className="mb-8 flex items-center justify-center gap-3  border rounded p-2 *:shadow-sm bg-slate-200">
+
+      <button
+        onClick={() => cambiarMes(-1)}
+        className="w-9 h-9 rounded-lg bg-white border border-gray-200 shadow-sm hover:bg-gray-50 text-lg"
+      >
+        ←
+      </button>
+
+      <div className="min-w-[160px] text-center">
+        <p className="text-xs text-gray-500">
+          MES
+        </p>
+
+        <p className="text-lg font-semibold text-gray-800 capitalize">
+          {nombreMes} {anio}
         </p>
       </div>
 
-      {/* Selector de período */}
-      <div className="mb-8 flex items-center justify-center gap-4">
+      <button
+        onClick={() => cambiarMes(1)}
+        className="w-9 h-9 rounded-lg bg-white border border-gray-200 shadow-sm hover:bg-gray-50 text-lg"
+      >
+        →
+      </button>
 
-        <button
-          onClick={() => cambiarMes(-1)}
-          className="w-10 h-10 rounded-lg bg-white border border-gray-200 shadow-sm hover:bg-gray-50 text-xl"
-        >
-          ←
-        </button>
+    </div>
 
-        <div className="min-w-[180px] text-center">
-          <p className="text-sm text-gray-500">
-            Período
+    {/* RESUMEN */}
+
+    {cargandoResumen ? (
+      <div className="mb-8 bg-white border border-gray-200 rounded-xl shadow-sm p-5 text-center text-gray-500">
+        Cargando resumen...
+      </div>
+    ) : (
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-8">
+
+        <div className="bg-green-200 border border-gray-200 rounded-xl p-4 shadow-sm">
+          <p className="text-xs sm:text-sm text-gray-500">
+            Ingresos
           </p>
 
-          <p className="text-xl font-semibold text-gray-800 capitalize">
-            {nombreMes} {anio}
+          <p className="text-lg sm:text-xl font-bold text-gray-800 mt-1">
+            {formatoMonto(totalIngresos)}
           </p>
         </div>
 
-        <button
-          onClick={() => cambiarMes(1)}
-          className="w-10 h-10 rounded-lg bg-white border border-gray-200 shadow-sm hover:bg-gray-50 text-xl"
-        >
-          →
-        </button>
+        <div className="bg-orange-200 border border-gray-200 rounded-xl p-4 shadow-sm">
+          <p className="text-xs sm:text-sm text-gray-500">
+            Gastos del mes
+          </p>
+
+          <p className="text-lg sm:text-xl font-bold text-gray-800 mt-1">
+            {formatoMonto(totalGastos)}
+          </p>
+        </div>
+
+        <div className="bg-fuchsia-200 border border-gray-200 rounded-xl p-4 shadow-sm">
+          <p className="text-xs sm:text-sm text-gray-500">
+            Mensuales pendientes
+          </p>
+
+          <p className="text-lg sm:text-xl font-bold text-gray-800 mt-1">
+            {formatoMonto(totalPendiente)}
+          </p>
+        </div>
+
+        <div className="bg-amber-300 border border-gray-200 rounded-xl p-4 shadow-sm">
+          <p className="text-xs sm:text-sm text-gray-500">
+            Disponible
+          </p>
+
+          <p className="text-lg sm:text-xl font-bold text-gray-800 mt-1">
+            {formatoMonto(disponible)}
+          </p>
+        </div>
 
       </div>
+    )}
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+    {/* CATEGORÍAS */}
 
-        <button
-          onClick={abrirMensuales}
-          className="bg-white border border-gray-200 rounded-xl p-6 text-left shadow-sm hover:shadow-md hover:border-blue-300 transition"
-        >
-          <div className="text-3xl mb-3">
-            📅
-          </div>
+    <div className="flex flex-wrap justify-center gap-3">
 
-          <h2 className="text-lg font-semibold text-gray-800">
-            Mensuales
-          </h2>
-        </button>
+      <button
+        onClick={abrirMensuales}
+        className="w-[calc(50%-6px)] sm:w-auto min-w-[145px] bg-white border border-gray-200 rounded-xl px-4 py-4 text-left shadow-sm hover:shadow-md hover:border-blue-300 transition"
+      >
+        <div className="text-2xl mb-2">
+          📅
+        </div>
 
-        <button
-          onClick={abrirIngresos}
-          className="bg-white border border-gray-200 rounded-xl p-6 text-left shadow-sm hover:shadow-md hover:border-blue-300 transition"
-        >
-          <div className="text-3xl mb-3">
-            💰
-          </div>
+        <h2 className="text-base font-semibold text-gray-800">
+          Mensuales
+        </h2>
+      </button>
 
-          <h2 className="text-lg font-semibold text-gray-800">
-            Ingresos
-          </h2>
-        </button>
+      <button
+        onClick={abrirIngresos}
+        className="w-[calc(50%-6px)] sm:w-auto min-w-[145px] bg-white border border-gray-200 rounded-xl px-4 py-4 text-left shadow-sm hover:shadow-md hover:border-blue-300 transition"
+      >
+        <div className="text-2xl mb-2">
+          💰
+        </div>
 
-        <button
-          onClick={abrirAlimentos}
-          className="bg-white border border-gray-200 rounded-xl p-6 text-left shadow-sm hover:shadow-md hover:border-blue-300 transition"
-        >
-          <div className="text-3xl mb-3">
-            🛒
-          </div>
+        <h2 className="text-base font-semibold text-gray-800">
+          Ingresos
+        </h2>
+      </button>
 
-          <h2 className="text-lg font-semibold text-gray-800">
-            Alimentos
-          </h2>
-        </button>
+      <button
+        onClick={abrirAlimentos}
+        className="w-[calc(50%-6px)] sm:w-auto min-w-[145px] bg-white border border-gray-200 rounded-xl px-4 py-4 text-left shadow-sm hover:shadow-md hover:border-blue-300 transition"
+      >
+        <div className="text-2xl mb-2">
+          🛒
+        </div>
 
-        <button
-          onClick={abrirCombustible}
-          className="bg-white border border-gray-200 rounded-xl p-6 text-left shadow-sm hover:shadow-md hover:border-blue-300 transition"
-        >
-          <div className="text-3xl mb-3">
-            ⛽
-          </div>
+        <h2 className="text-base font-semibold text-gray-800">
+          Alimentos
+        </h2>
+      </button>
 
-          <h2 className="text-lg font-semibold text-gray-800">
-            Combustible
-          </h2>
-        </button>
+      <button
+        onClick={abrirCombustible}
+        className="w-[calc(50%-6px)] sm:w-auto min-w-[145px] bg-white border border-gray-200 rounded-xl px-4 py-4 text-left shadow-sm hover:shadow-md hover:border-blue-300 transition"
+      >
+        <div className="text-2xl mb-2">
+          ⛽
+        </div>
 
-        <button
-          onClick={abrirMedicamentos}
-          className="bg-white border border-gray-200 rounded-xl p-6 text-left shadow-sm hover:shadow-md hover:border-blue-300 transition"
-        >
-          <div className="text-3xl mb-3">
-            💊
-          </div>
+        <h2 className="text-base font-semibold text-gray-800">
+          Combustible
+        </h2>
+      </button>
 
-          <h2 className="text-lg font-semibold text-gray-800">
-            Medicamentos
-          </h2>
-        </button>
+      <button
+        onClick={abrirMedicamentos}
+        className="w-[calc(50%-6px)] sm:w-auto min-w-[145px] bg-white border border-gray-200 rounded-xl px-4 py-4 text-left shadow-sm hover:shadow-md hover:border-blue-300 transition"
+      >
+        <div className="text-2xl mb-2">
+          💊
+        </div>
 
-        <button
-          onClick={abrirOtros}
-          className="bg-white border border-gray-200 rounded-xl p-6 text-left shadow-sm hover:shadow-md hover:border-blue-300 transition"
-        >
-          <div className="text-3xl mb-3">
-            📦
-          </div>
+        <h2 className="text-base font-semibold text-gray-800">
+          Medicamentos
+        </h2>
+      </button>
 
-          <h2 className="text-lg font-semibold text-gray-800">
-            Otros
-          </h2>
-        </button>
+      <button
+        onClick={abrirOtros}
+        className="w-[calc(50%-6px)] sm:w-auto min-w-[145px] bg-white border border-gray-200 rounded-xl px-4 py-4 text-left shadow-sm hover:shadow-md hover:border-blue-300 transition"
+      >
+        <div className="text-2xl mb-2">
+          📦
+        </div>
 
-      </div>
-    </main>
-  )
+        <h2 className="text-base font-semibold text-gray-800">
+          Otros
+        </h2>
+      </button>
+
+    </div>
+
+  </main>
+)
 }

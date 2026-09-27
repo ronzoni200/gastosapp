@@ -43,40 +43,49 @@ export default function IngresosItems({
     )
   }
 
-  return (
-    <div className="space-y-3">
+return (
+  <div className="grid grid-cols-1 gap-2">
 
-      {ingresos.map((ingreso) => (
-        <div
-          key={ingreso.id}
-          className="bg-white border border-gray-200 rounded-xl p-4 shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4"
-        >
+    {ingresos.map((ingreso) => (
+      <div
+        key={ingreso.id}
+        className="bg-white border border-gray-200 rounded-lg px-3 py-2 transition"
+      >
 
-          <div>
-            <p className="font-semibold text-gray-800">
-              {ingreso.detalle}
+        <div className="flex items-center justify-between gap-2">
+
+          {/* Información */}
+          <div className="flex items-center gap-2 min-w-0 flex-1">
+
+            <div className="min-w-0">
+
+              <h3 className="font-semibold text-sm sm:text-base text-gray-800 truncate ">
+                {ingreso.detalle}  
+              </h3>
+
+              {/* Monto */}
+            <p className="shrink-0 text-sm sm:text-base font-bold text-green-600">
+              ${ingreso.monto.toLocaleString("es-AR")}
             </p>
 
-            <p className="text-sm text-gray-500">
-              {ingreso.fecha}
-            </p>
+              <p className="text-sm text-gray-500">
+                {ingreso.fecha}
+              </p>
 
-            <p className="text-sm text-gray-400">
-              👤 {obtenerNombrePorUid(ingreso.usuarioId)}
-            </p>
-          </div>
+              <p className="text-xs sm:text-sm text-gray-400">
+                👤 {obtenerNombrePorUid(ingreso.usuarioId)}
+              </p>
 
-          <div className="flex items-center justify-between sm:justify-end gap-4">
-
-            <p className="font-semibold text-green-600">
-              ${" "}
-              {ingreso.monto.toLocaleString(
-                "es-AR"
-              )}
-            </p>
+            </div>
 
             
 
+          </div>
+
+          {/* Acciones */}
+          <div className="flex shrink-0 gap-1">
+
+            {/* Editar */}
             <button
               onClick={() =>
                 comenzarEdicion(
@@ -87,11 +96,12 @@ export default function IngresosItems({
                 guardando ||
                 eliminando
               }
-              className="text-sm text-blue-600 hover:text-blue-800 disabled:opacity-50"
+              className="px-2 py-1.5 rounded-md bg-blue-100 hover:bg-blue-200 text-blue-800 text-[10px] sm:text-xs font-medium transition disabled:opacity-50"
             >
               Editar
             </button>
 
+            {/* Eliminar */}
             <button
               onClick={() =>
                 borrar(
@@ -103,7 +113,7 @@ export default function IngresosItems({
                 guardando ||
                 eliminando
               }
-              className="text-sm text-red-600 hover:text-red-800 disabled:opacity-50"
+              className="px-2 py-1.5 rounded-md bg-red-100 hover:bg-red-200 text-red-800 text-[10px] sm:text-xs font-medium transition disabled:opacity-50"
             >
               {eliminando
                 ? "Eliminando..."
@@ -113,8 +123,10 @@ export default function IngresosItems({
           </div>
 
         </div>
-      ))}
 
-    </div>
-  )
+      </div>
+    ))}
+
+  </div>
+)
 }

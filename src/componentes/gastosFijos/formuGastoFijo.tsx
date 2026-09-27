@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react"
 import { useGastosStore } from "../../store/gastosStore"
+import { usePeriodoStore } from "../../store/periodoStore"
+import { useAuthStore } from "../../store/authStore"
 
 export default function FormuGastoFijo() {
   const {
@@ -10,10 +12,17 @@ export default function FormuGastoFijo() {
     cancelarEdicion,
   } = useGastosStore()
 
+  const periodoSeleccionado = usePeriodoStore(
+    (state) => state.periodoSeleccionado
+  )
+
+  const usuario = useAuthStore(
+    (state) => state.usuario
+  )
+
   const [nombre, setNombre] = useState("")
   const [monto, setMonto] = useState("")
 
-  // Si estamos editando, buscamos el gasto y cargamos sus datos
   useEffect(() => {
     if (!editandoId) {
       limpiarCampos()
@@ -35,31 +44,56 @@ export default function FormuGastoFijo() {
     setMonto("")
   }
 
-const guardarGasto = async () => {
-  if (!nombre.trim() || !monto) {
-    alert("Completá todos los campos")
-    return
-  }
-
-  const gasto = {
-    nombre: nombre.trim(),
-    monto: Number(monto),
-  }
-
-  try {
-    if (editandoId) {
-      await editarGastoFijo(editandoId, gasto)
-    } else {
-      await agregarGastoFijo(gasto)
+  const guardarGasto = async () => {
+    if (!nombre.trim() || !monto) {
+      alert("Completá todos los campos")
+      return
     }
 
-    limpiarCampos()
-    cancelarEdicion()
-  } catch (error) {
-    console.error("Error al guardar el gasto:", error)
-    alert("No se pudo guardar el gasto")
+    if (!usuario) {
+      alert("No hay un usuario autenticado")
+      return
+    }
+
+    const fecha = `${periodoSeleccionado}-01`
+
+    try {
+      if (editandoId) {
+        const gastoExistente = gastosFijos.find(
+          (gasto) => gasto.id === editandoId
+        )
+
+        if (!gastoExistente) {
+          return
+        }
+
+        await editarGastoFijo(editandoId, {
+          ...gastoExistente,
+          nombre: nombre.trim(),
+          monto: Number(monto),
+        })
+      } else {
+        await agregarGastoFijo({
+          nombre: nombre.trim(),
+          monto: Number(monto),
+          fecha,
+          periodo: periodoSeleccionado,
+          usuarioId: usuario.uid,
+          pagado: false,
+        })
+      }
+
+      limpiarCampos()
+      cancelarEdicion()
+    } catch (error) {
+      console.error(
+        "Error al guardar el gasto:",
+        error
+      )
+
+      alert("No se pudo guardar el gasto")
+    }
   }
-}
 
   const limpiarFormulario = () => {
     limpiarCampos()
@@ -69,7 +103,9 @@ const guardarGasto = async () => {
   return (
     <div className="bg-white border border-gray-200 rounded-xl shadow-sm p-4 sm:p-6 mb-6">
       <h3 className="text-lg font-semibold text-gray-800 mb-4">
-        {editandoId ? "Editar gasto fijo" : "Nuevo gasto fijo"}
+        {editandoId
+          ? "Editar gasto fijo"
+          : "Nuevo gasto fijo"}
       </h3>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -83,7 +119,9 @@ const guardarGasto = async () => {
           <input
             type="text"
             value={nombre}
-            onChange={(e) => setNombre(e.target.value)}
+            onChange={(e) =>
+              setNombre(e.target.value)
+            }
             placeholder="Ej: Internet"
             className="w-full border border-gray-300 rounded-lg px-3 py-2.5 outline-none focus:ring-2 focus:ring-blue-500"
           />
@@ -98,13 +136,14 @@ const guardarGasto = async () => {
           <input
             type="number"
             value={monto}
-            onChange={(e) => setMonto(e.target.value)}
+            onChange={(e) =>
+              setMonto(e.target.value)
+            }
             placeholder="Ej: 25000"
             min="0"
             className="w-full border border-gray-300 rounded-lg px-3 py-2.5 outline-none focus:ring-2 focus:ring-blue-500"
           />
         </div>
-
 
       </div>
 
@@ -113,7 +152,9 @@ const guardarGasto = async () => {
           onClick={guardarGasto}
           className="w-full sm:w-auto bg-green-600 hover:bg-green-700 text-white font-medium px-5 py-2.5 rounded-lg transition"
         >
-          {editandoId ? "Guardar cambios" : "Agregar"}
+          {editandoId
+            ? "Guardar cambios"
+            : "Agregar"}
         </button>
 
         <button

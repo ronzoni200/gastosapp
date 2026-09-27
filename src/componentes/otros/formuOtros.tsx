@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react"
+
 import { useOtrosStore } from "../../store/otrosStore"
+import { useAuthStore } from "../../store/authStore"
 
 export default function FormuOtros() {
   const {
@@ -8,7 +10,12 @@ export default function FormuOtros() {
     agregarGastoOtro,
     editarGastoOtro,
     cancelarEdicion,
+    guardando,
   } = useOtrosStore()
+
+  const usuario = useAuthStore(
+    (state) => state.usuario
+  )
 
   const [monto, setMonto] = useState("")
   const [detalle, setDetalle] = useState("")
@@ -37,9 +44,20 @@ export default function FormuOtros() {
     setFecha("")
   }
 
+  const obtenerPeriodo = (fecha: string) => {
+    const [anio, mes] = fecha.split("-")
+
+    return `${anio}-${mes}`
+  }
+
   const guardarGasto = async () => {
     if (!monto || !detalle.trim() || !fecha) {
       alert("Completá todos los campos")
+      return
+    }
+
+    if (!usuario) {
+      alert("No hay un usuario conectado")
       return
     }
 
@@ -47,11 +65,16 @@ export default function FormuOtros() {
       monto: Number(monto),
       detalle: detalle.trim(),
       fecha,
+      periodo: obtenerPeriodo(fecha),
+      usuarioId: usuario.uid,
     }
 
     try {
       if (editandoId) {
-        await editarGastoOtro(editandoId, gasto)
+        await editarGastoOtro(
+          editandoId,
+          gasto
+        )
       } else {
         await agregarGastoOtro(gasto)
       }
@@ -64,7 +87,9 @@ export default function FormuOtros() {
         error
       )
 
-      alert("No se pudo guardar el gasto")
+      alert(
+        "No se pudo guardar el gasto"
+      )
     }
   }
 
@@ -95,7 +120,25 @@ export default function FormuOtros() {
             }
             placeholder="Ej: 15000"
             min="0"
-            className="w-full border border-gray-300 rounded-lg px-3 py-2.5 outline-none focus:ring-2 focus:ring-blue-500"
+            disabled={guardando}
+            className="w-full border border-gray-300 rounded-lg px-3 py-2.5 outline-none focus:ring-2 focus:ring-blue-500 disabled:bg-gray-100"
+          />
+        </div>
+
+        <div>
+          <label className="block text-sm font-medium text-gray-700 mb-1">
+            Detalle
+          </label>
+
+          <input
+            type="text"
+            value={detalle}
+            onChange={(e) =>
+              setDetalle(e.target.value)
+            }
+            placeholder="Ej: Reparación, regalo, ropa..."
+            disabled={guardando}
+            className="w-full border border-gray-300 rounded-lg px-3 py-2.5 outline-none focus:ring-2 focus:ring-blue-500 disabled:bg-gray-100"
           />
         </div>
 
@@ -110,23 +153,8 @@ export default function FormuOtros() {
             onChange={(e) =>
               setFecha(e.target.value)
             }
-            className="w-full border border-gray-300 rounded-lg px-3 py-2.5 outline-none focus:ring-2 focus:ring-blue-500"
-          />
-        </div>
-
-        <div className="sm:col-span-2">
-          <label className="block text-sm font-medium text-gray-700 mb-1">
-            Detalle
-          </label>
-
-          <input
-            type="text"
-            value={detalle}
-            onChange={(e) =>
-              setDetalle(e.target.value)
-            }
-            placeholder="Ej: Compra, reparación, regalo..."
-            className="w-full border border-gray-300 rounded-lg px-3 py-2.5 outline-none focus:ring-2 focus:ring-blue-500"
+            disabled={guardando}
+            className="w-full border border-gray-300 rounded-lg px-3 py-2.5 outline-none focus:ring-2 focus:ring-blue-500 disabled:bg-gray-100"
           />
         </div>
       </div>
@@ -134,16 +162,20 @@ export default function FormuOtros() {
       <div className="flex flex-col sm:flex-row gap-3 mt-5">
         <button
           onClick={guardarGasto}
-          className="w-full sm:w-auto bg-green-600 hover:bg-green-700 text-white font-medium px-5 py-2.5 rounded-lg transition"
+          disabled={guardando}
+          className="w-full sm:w-auto bg-green-600 hover:bg-green-700 text-white font-medium px-5 py-2.5 rounded-lg transition disabled:opacity-50 disabled:cursor-not-allowed"
         >
-          {editandoId
-            ? "Guardar cambios"
-            : "Agregar"}
+          {guardando
+            ? "Guardando..."
+            : editandoId
+              ? "Guardar cambios"
+              : "Agregar"}
         </button>
 
         <button
           onClick={limpiarFormulario}
-          className="w-full sm:w-auto bg-gray-200 hover:bg-gray-300 text-gray-800 font-medium px-5 py-2.5 rounded-lg transition"
+          disabled={guardando}
+          className="w-full sm:w-auto bg-gray-200 hover:bg-gray-300 text-gray-800 font-medium px-5 py-2.5 rounded-lg transition disabled:opacity-50 disabled:cursor-not-allowed"
         >
           Cancelar
         </button>
