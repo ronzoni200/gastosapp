@@ -30,22 +30,26 @@ export default function CombustibleItems({
           <div className="flex items-center justify-between gap-2">
             <div className="min-w-0 flex-1">
               <div className="flex items-center gap-2 min-w-0">
+
                 <p className="text-xs sm:text-sm text-gray-500 shrink-0">
                   {new Date(
                     `${gasto.fecha}T00:00:00`
                   ).toLocaleDateString("es-AR")}
                 </p>
 
-                <h3 className="font-semibold text-sm sm:text-base text-gray-800 truncate">
-                  {gasto.tipo}
-                </h3>
               </div>
+              <div className="flex">
 
-              <p className="text-sm sm:text-base font-bold text-gray-900">
+              <h3 className="font-semibold text-l sm:text-base text-gray-800 mr-2 uppercase truncate">
+                {gasto.tipo}
+              </h3>
+
+              <p className=" text-l sm:text-base font-bold text-orange-600">
                 ${gasto.monto.toLocaleString("es-AR")}
               </p>
+              </div>
 
-              <p className="text-sm text-gray-400">
+              <p className="text-sm text-gray-400 uppercase">
                 👤 {obtenerNombrePorUid(gasto.usuarioId)}
               </p>
             </div>
@@ -61,7 +65,7 @@ export default function CombustibleItems({
                 }
                 className="px-2 py-1.5 rounded-md bg-blue-100 hover:bg-blue-200 text-blue-800 text-[10px] sm:text-xs font-medium transition disabled:opacity-50"
               >
-                Editar
+                EDITAR
               </button>
 
               <button
@@ -85,7 +89,7 @@ export default function CombustibleItems({
               >
                 {eliminando
                   ? "Eliminando..."
-                  : "Eliminar"}
+                  : "ELIMINAR"}
               </button>
             </div>
           </div>

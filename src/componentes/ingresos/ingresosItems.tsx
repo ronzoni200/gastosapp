@@ -55,29 +55,31 @@ return (
         <div className="flex items-center justify-between gap-2">
 
           {/* Información */}
-          <div className="flex items-center gap-2 min-w-0 flex-1">
+          <div className="flex flex-col gap-2 min-w-0 flex-1">
 
-            <div className="min-w-0">
+            <p className="text-sm text-gray-500">
+                {ingreso.fecha}
+              </p>
 
-              <h3 className="font-semibold text-sm sm:text-base text-gray-800 truncate ">
+            <div className="flex">
+
+               <h3 className="font-semibold text-l sm:text-base text-gray-800 mr-2 uppercase truncate">
                 {ingreso.detalle}  
               </h3>
 
               {/* Monto */}
-            <p className="shrink-0 text-sm sm:text-base font-bold text-green-600">
-              ${ingreso.monto.toLocaleString("es-AR")}
-            </p>
-
-              <p className="text-sm text-gray-500">
-                {ingreso.fecha}
+              <p className=" text-l sm:text-base font-bold text-orange-600">
+                ${ingreso.monto.toLocaleString("es-AR")}
               </p>
 
-              <p className="text-xs sm:text-sm text-gray-400">
-                👤 {obtenerNombrePorUid(ingreso.usuarioId)}
-              </p>
+              
+
 
             </div>
 
+              <p className="text-xs sm:text-sm text-gray-400 uppercase">
+                👤 {obtenerNombrePorUid(ingreso.usuarioId)}
+              </p>
             
 
           </div>
@@ -98,7 +100,7 @@ return (
               }
               className="px-2 py-1.5 rounded-md bg-blue-100 hover:bg-blue-200 text-blue-800 text-[10px] sm:text-xs font-medium transition disabled:opacity-50"
             >
-              Editar
+              EDITAR
             </button>
 
             {/* Eliminar */}
@@ -117,7 +119,7 @@ return (
             >
               {eliminando
                 ? "Eliminando..."
-                : "Eliminar"}
+                : "ELIMINAR"}
             </button>
 
           </div>

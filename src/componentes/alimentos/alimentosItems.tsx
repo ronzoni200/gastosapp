@@ -28,7 +28,7 @@ export default function AlimentosItems({
       {gastos.map((gasto) => (
         <div
           key={gasto.id}
-          className="rounded-lg border border-gray-200 bg-white px-3 py-2.5 transition"
+          className="rounded-lg border border-gray-200 px-3 py-2.5 transition  bg-green-100"
         >
 
           <div className="flex items-center justify-between gap-2">
@@ -45,22 +45,25 @@ export default function AlimentosItems({
                   )}
                 </p>
 
+                <div className="flex">
+                      <h3 className="font-semibold text-l sm:text-base text-gray-800 mr-2 uppercase truncate">
+                        {gasto.detalle}
+                      </h3>
 
-                <h3 className="font-semibold text-sm sm:text-base text-gray-800 truncate">
-                  {gasto.detalle}
-                </h3>
+                        <p className=" text-l sm:text-base font-bold text-orange-600">
+                      $
+                      {gasto.monto.toLocaleString(
+                        "es-AR"
+                      )}
+                    </p>
+                </div>
 
-                <p className="text-sm text-gray-400">
+                <p className="text-sm text-gray-400 uppercase">
                 👤 {obtenerNombrePorUid(gasto.usuarioId)}
               </p>
               </div>
 
-              <p className="text-sm sm:text-base font-bold text-gray-900">
-                $
-                {gasto.monto.toLocaleString(
-                  "es-AR"
-                )}
-              </p>
+             
 
             </div>
 
@@ -78,7 +81,7 @@ export default function AlimentosItems({
                 }
                 className="px-2 py-1.5 rounded-md bg-blue-100 hover:bg-blue-200 text-blue-800 text-[10px] sm:text-xs font-medium transition disabled:opacity-50"
               >
-                Editar
+                EDITAR
               </button>
 
               <button
@@ -113,7 +116,7 @@ export default function AlimentosItems({
               >
                 {eliminando
                   ? "Eliminando..."
-                  : "Eliminar"}
+                  : "ELIMINAR"}
               </button>
 
             </div>

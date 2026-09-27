@@ -37,14 +37,19 @@ export default function OtrosItems({
                   ).toLocaleDateString("es-AR")}
                 </p>
 
-                <h3 className="font-semibold text-sm sm:text-base text-gray-800 truncate">
-                  {gasto.detalle}
-                </h3>
               </div>
 
-              <p className="text-sm sm:text-base font-bold text-gray-900">
-                ${gasto.monto.toLocaleString("es-AR")}
-              </p>
+              <div className="flex">
+
+                <h3 className="font-semibold text-l sm:text-base text-gray-800 mr-2 uppercase truncate">
+                  {gasto.detalle}
+                </h3>
+
+                <p className=" text-l sm:text-base font-bold text-orange-600">
+                  ${gasto.monto.toLocaleString("es-AR")}
+                </p>
+              </div>
+
 
               <p className="text-sm text-gray-400">
                 👤 {obtenerNombrePorUid(gasto.usuarioId)}
@@ -62,7 +67,7 @@ export default function OtrosItems({
                 }
                 className="px-2 py-1.5 rounded-md bg-blue-100 hover:bg-blue-200 text-blue-800 text-[10px] sm:text-xs font-medium transition disabled:opacity-50"
               >
-                Editar
+                EDITAR
               </button>
 
               <button
@@ -86,7 +91,7 @@ export default function OtrosItems({
               >
                 {eliminando
                   ? "Eliminando..."
-                  : "Eliminar"}
+                  : "ELIMINAR"}
               </button>
             </div>
           </div>
