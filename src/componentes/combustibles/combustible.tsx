@@ -50,22 +50,18 @@ export default function Combustible() {
   return (
     <main className="max-w-4xl mx-auto px-4 sm:px-6 pb-8">
       <div className="mb-6">
-        <h1 className="text-2xl sm:text-3xl font-bold text-gray-900">
+        <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 uppercase">
           Combustible
         </h1>
 
         <p className="text-sm sm:text-base text-gray-500 mt-1 capitalize">
           {nombreMes} {anio}
         </p>
-
-        <p className="text-sm sm:text-base text-gray-500 mt-1">
-          Registrá tus gastos de nafta y GNC
-        </p>
       </div>
 
       <div className="bg-white border border-gray-200 rounded-xl shadow-sm p-4 sm:p-6 mb-6">
         <p className="text-sm text-gray-500">
-          Total gastado
+          Total:
         </p>
 
         <p className="text-2xl sm:text-3xl font-bold text-gray-900 mt-1">

@@ -65,25 +65,8 @@ export default function Alimentos() {
         periodoSeleccionado
     )
 
-  const totalGastosAlimentos =
-    gastosDelPeriodo.reduce(
-      (total, gasto) =>
-        total + gasto.monto,
-      0
-    )
-
-  const [anio, mes] =
-    periodoSeleccionado
-      .split("-")
-      .map(Number)
-
-  const nombreMes = new Date(
-    anio,
-    mes - 1,
-    1
-  ).toLocaleDateString("es-AR", {
-    month: "long",
-  })
+  const totalGastosAlimentos = gastosDelPeriodo.reduce( (total, gasto) => total + gasto.monto,0 )
+  
 
   return (
     <section className="w-full max-w-5xl mx-auto px-4 py-6">
@@ -92,17 +75,12 @@ export default function Alimentos() {
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between mb-6">
 
         <div>
-          <h2 className="text-2xl font-bold text-gray-800">
+          <h2 className="text-2xl font-bold text-gray-800 uppercase">
             Alimentos
           </h2>
 
-          <p className="text-sm text-gray-500 mt-1 capitalize">
-            Administrá tus gastos de alimentos ·{" "}
-            {nombreMes} {anio}
-          </p>
-
           <p className="text-lg font-semibold text-gray-800 mt-2">
-            Total del mes:{" "}
+            Total:{" "}
             <span className="text-blue-600">
               $
               {totalGastosAlimentos.toLocaleString(

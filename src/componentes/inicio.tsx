@@ -257,7 +257,7 @@ export default function Inicio({
           MES
         </p>
 
-        <p className="text-lg font-semibold text-gray-800 capitalize">
+        <p className="text-lg font-semibold text-gray-800 uppercase">
           {nombreMes} {anio}
         </p>
       </div>
@@ -281,7 +281,7 @@ export default function Inicio({
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-8 text-center">
 
         <div className="bg-blue-200 border border-gray-200 rounded-xl p-4 uppercase shadow-sm">
-          <p className="text-l sm:text-sm text-gray-500">
+          <p className="text-l sm:text-sm text-gray-500 uppercase">
             Ingresos
           </p>
 
@@ -291,7 +291,7 @@ export default function Inicio({
         </div>
 
         <div className="bg-orange-200 border border-gray-200 rounded-xl p-4 shadow-sm">
-          <p className="text-l sm:text-sm text-gray-500 uppercase">
+          <p className="text-l sm:text-sm text-gray-500 uppercase ">
             Gastos del mes
           </p>
 
@@ -325,89 +325,134 @@ export default function Inicio({
 
     {/* CATEGORÍAS */}
 
-    <div className="flex flex-wrap justify-center gap-3 ">
+    <div className="flex flex-wrap justify-center gap-3">
 
-         <button
-        onClick={abrirIngresos}
-        className="w-[calc(50%-6px)] sm:w-auto min-w-[145px] bg-green-100 border border-gray-200 rounded-xl px-4 py-4 text-center shadow-sm hover:shadow-md hover:border-blue-300 transition"
-      >
-        <div className="text-2xl mb-2">
-          💵
-        </div>
+  {/* INGRESOS */}
+  <button
+    onClick={abrirIngresos}
+    className="w-[calc(50%-6px)] sm:w-auto min-w-[145px] bg-green-100 border border-gray-200 rounded-xl px-4 py-4 text-center shadow-sm hover:shadow-md hover:border-green-300 transition"
+  >
+    <div className="flex items-center justify-center gap-2 mb-2">
+      <span className="text-2xl">
+        💵
+      </span>
 
-        <h2 className="text-base font-semibold text-gray-800">
-          Ingresos
-        </h2>
-      </button>
-
-      <button
-        onClick={abrirMensuales}
-        className="w-[calc(50%-6px)] text-center sm:w-auto min-w-[145px] bg-white border border-gray-200 rounded-xl px-4 py-4 shadow-sm hover:shadow-md hover:border-blue-300 transition"
-      >
-        <div className="text-2xl mb-2">
-          📅
-        </div>
-
-        <h2 className="text-base font-semibold text-gray-800">
-          Mensuales
-        </h2>
-      </button>
-
-   
-
-      <button
-        onClick={abrirAlimentos}
-        className="w-[calc(50%-6px)] sm:w-auto min-w-[145px] bg-white border border-gray-200 rounded-xl px-4 py-4 text-center shadow-sm hover:shadow-md hover:border-blue-300 transition"
-      >
-        <div className="text-2xl mb-2">
-          🛒
-        </div>
-
-        <h2 className="text-base font-semibold text-gray-800">
-          Alimentos
-        </h2>
-      </button>
-
-      <button
-        onClick={abrirCombustible}
-        className="w-[calc(50%-6px)] sm:w-auto min-w-[145px] bg-white border border-gray-200 rounded-xl px-4 py-4 text-center shadow-sm hover:shadow-md hover:border-blue-300 transition"
-      >
-        <div className="text-2xl mb-2">
-          ⛽
-        </div>
-
-        <h2 className="text-base font-semibold text-gray-800">
-          Combustible
-        </h2>
-      </button>
-
-      <button
-        onClick={abrirMedicamentos}
-        className="w-[calc(50%-6px)] sm:w-auto min-w-[145px] bg-white border border-gray-200 rounded-xl px-4 py-4 text-center shadow-sm hover:shadow-md hover:border-blue-300 transition"
-      >
-        <div className="text-2xl mb-2">
-          💊
-        </div>
-
-        <h2 className="text-base font-semibold text-gray-800">
-          Medicamentos
-        </h2>
-      </button>
-
-      <button
-        onClick={abrirOtros}
-        className="w-[calc(50%-6px)] sm:w-auto min-w-[145px] bg-white border border-gray-200 rounded-xl px-4 py-4 text-center shadow-sm hover:shadow-md hover:border-blue-300 transition"
-      >
-        <div className="text-2xl mb-2">
-          📦
-        </div>
-
-        <h2 className="text-base font-semibold text-gray-800">
-          Otros
-        </h2>
-      </button>
-
+      <span className="text-sm font-bold text-green-700">
+        {formatoMonto(totalIngresos)}
+      </span>
     </div>
+
+    <h2 className="text-base font-semibold text-gray-800 uppercase">
+      Ingresos
+    </h2>
+  </button>
+
+
+  {/* MENSUALES */}
+  <button
+    onClick={abrirMensuales}
+    className="w-[calc(50%-6px)] sm:w-auto min-w-[145px] bg-white border border-gray-200 rounded-xl px-4 py-4 text-center shadow-sm hover:shadow-md hover:border-blue-300 transition"
+  >
+    <div className="flex items-center justify-center gap-2 mb-2">
+      <span className="text-2xl">
+        📅
+      </span>
+
+      <span className="text-sm font-bold text-gray-700">
+        {formatoMonto(totalFijos)}
+      </span>
+    </div>
+
+    <h2 className="text-base font-semibold text-gray-800 uppercase">
+      Mensuales
+    </h2>
+  </button>
+
+
+  {/* ALIMENTOS */}
+  <button
+    onClick={abrirAlimentos}
+    className="w-[calc(50%-6px)] sm:w-auto min-w-[145px] bg-white border border-gray-200 rounded-xl px-4 py-4 text-center shadow-sm hover:shadow-md hover:border-blue-300 transition"
+  >
+    <div className="flex items-center justify-center gap-2 mb-2">
+      <span className="text-2xl">
+        🛒
+      </span>
+
+      <span className="text-sm font-bold text-gray-700">
+        {formatoMonto(totalAlimentos)}
+      </span>
+    </div>
+
+    <h2 className="text-base font-semibold text-gray-800 uppercase">
+      Alimentos
+    </h2>
+  </button>
+
+
+  {/* COMBUSTIBLE */}
+  <button
+    onClick={abrirCombustible}
+    className="w-[calc(50%-6px)] sm:w-auto min-w-[145px] bg-white border border-gray-200 rounded-xl px-4 py-4 text-center shadow-sm hover:shadow-md hover:border-blue-300 transition"
+  >
+    <div className="flex items-center justify-center gap-2 mb-2">
+      <span className="text-2xl">
+        ⛽
+      </span>
+
+      <span className="text-sm font-bold text-gray-700">
+        {formatoMonto(totalCombustible)}
+      </span>
+    </div>
+
+    <h2 className="text-base font-semibold text-gray-800 uppercase">
+      Combustible
+    </h2>
+  </button>
+
+
+  {/* MEDICAMENTOS */}
+  <button
+    onClick={abrirMedicamentos}
+    className="w-[calc(50%-6px)] sm:w-auto min-w-[145px] bg-white border border-gray-200 rounded-xl px-4 py-4 text-center shadow-sm hover:shadow-md hover:border-blue-300 transition"
+  >
+    <div className="flex items-center justify-center gap-2 mb-2">
+      <span className="text-2xl">
+        💊
+      </span>
+
+      <span className="text-sm font-bold text-gray-700">
+        {formatoMonto(totalMedicamentos)}
+      </span>
+    </div>
+
+    <h2 className="text-base font-semibold text-gray-800 uppercase">
+      Medicamentos
+    </h2>
+  </button>
+
+
+  {/* OTROS */}
+  <button
+    onClick={abrirOtros}
+    className="w-[calc(50%-6px)] sm:w-auto min-w-[145px] bg-white border border-gray-200 rounded-xl px-4 py-4 text-center shadow-sm hover:shadow-md hover:border-blue-300 transition"
+  >
+    <div className="flex items-center justify-center gap-2 mb-2">
+      <span className="text-2xl">
+        📦
+      </span>
+
+      <span className="text-sm font-bold text-gray-700">
+        {formatoMonto(totalOtros)}
+      </span>
+    </div>
+
+    <h2 className="text-base font-semibold text-gray-800 uppercase">
+      Otros
+    </h2>
+  </button>
+
+</div>
 
   </main>
 )

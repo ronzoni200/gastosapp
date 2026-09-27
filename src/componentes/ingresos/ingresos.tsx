@@ -168,7 +168,7 @@ const [mostrarFormulario, setMostrarFormulario] = useState(false)
     <section className="w-full max-w-5xl mx-auto px-4 py-6">
 
       <div className="mb-6">
-        <h1 className="text-2xl font-bold text-gray-800">
+        <h1 className="text-2xl font-bold text-gray-800 uppercase">
           Ingresos
         </h1>
 
@@ -180,7 +180,7 @@ const [mostrarFormulario, setMostrarFormulario] = useState(false)
       <div className="bg-white border border-gray-200 rounded-xl p-5 mb-6 shadow-sm">
 
         <p className="text-sm text-gray-500">
-          Total de ingresos
+          Total:
         </p>
 
         <p className="text-2xl font-bold text-green-600 mt-1">

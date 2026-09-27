@@ -43,15 +43,13 @@ export default function FijosItems({
               <div className="flex items-center gap-2 min-w-0 flex-1">
 
                 <div className="min-w-0">
-                  <h3 className="font-semibold text-sm sm:text-base text-gray-800 truncate">
+                  <h3 className="font-semibold text-sm sm:text-base text-gray-800 truncate uppercase">
                     {gasto.nombre}
                   </h3>
 
                   <p className="text-sm sm:text-base font-bold text-gray-900">
                     ${gasto.monto.toLocaleString("es-AR")}
                   </p>
-                </div>
-
                 <span
                   className={`shrink-0 text-[10px] sm:text-xs font-semibold px-2 py-1 rounded-full ${
                     pagado
@@ -63,6 +61,8 @@ export default function FijosItems({
                     ? "Pagado"
                     : "Pendiente"}
                 </span>
+                </div>
+
               </div>
 
               {/* Acciones */}
@@ -76,7 +76,7 @@ export default function FijosItems({
                       !pagado
                     )
                   }
-                  className={`px-2 py-1.5 rounded-md text-[10px] sm:text-xs font-medium transition ${
+                  className={`px-2 py-1.5 rounded-md text-[10px] sm:text-xs font-medium transition uppercase ${
                     pagado
                       ? "bg-yellow-100 hover:bg-yellow-200 text-yellow-800"
                       : "bg-green-100 hover:bg-green-200 text-green-800"
@@ -92,7 +92,7 @@ export default function FijosItems({
                   onClick={() =>
                     comenzarEditar(gasto.id)
                   }
-                  className="px-2 py-1.5 rounded-md bg-blue-100 hover:bg-blue-200 text-blue-800 text-[10px] sm:text-xs font-medium transition"
+                  className="px-2 py-1.5 rounded-md bg-blue-100 hover:bg-blue-200 text-blue-800 text-[10px] sm:text-xs font-medium transition uppercase"
                 >
                   Editar
                 </button>
@@ -111,7 +111,7 @@ export default function FijosItems({
                       )
                     }
                   }}
-                  className="px-2 py-1.5 rounded-md bg-red-100 hover:bg-red-200 text-red-800 text-[10px] sm:text-xs font-medium transition"
+                  className="px-2 py-1.5 rounded-md bg-red-100 hover:bg-red-200 text-red-800 text-[10px] sm:text-xs font-medium transition uppercase"
                 >
                   Eliminar
                 </button>
