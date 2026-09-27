@@ -236,13 +236,9 @@ export default function Inicio({
   <main className="w-full max-w-5xl mx-auto px-4 py-6">
 
     <div className="mb-6">
-      <h1 className="text-3xl font-bold text-gray-800">
-        Mis gastos
-      </h1>
-
-      <p className="text-gray-500 mt-1">
-        Resumen y administración de tus gastos.
-      </p>
+      <h1 className="text-3xl sm:text-4xl font-extrabold uppercase tracking-tight text-gray-900 font-[Montserrat]">
+  Gestión del dinero
+</h1>
     </div>
 
     {/* Selector de período */}
@@ -282,44 +278,44 @@ export default function Inicio({
         Cargando resumen...
       </div>
     ) : (
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-8">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-8 text-center">
 
-        <div className="bg-green-200 border border-gray-200 rounded-xl p-4 shadow-sm">
-          <p className="text-xs sm:text-sm text-gray-500">
+        <div className="bg-blue-200 border border-gray-200 rounded-xl p-4 uppercase shadow-sm">
+          <p className="text-l sm:text-sm text-gray-500">
             Ingresos
           </p>
 
-          <p className="text-lg sm:text-xl font-bold text-gray-800 mt-1">
+          <p className="text-lg sm:text-xl font-bold text-gray-800 mt-1 text-center">
             {formatoMonto(totalIngresos)}
           </p>
         </div>
 
         <div className="bg-orange-200 border border-gray-200 rounded-xl p-4 shadow-sm">
-          <p className="text-xs sm:text-sm text-gray-500">
+          <p className="text-l sm:text-sm text-gray-500 uppercase">
             Gastos del mes
           </p>
 
-          <p className="text-lg sm:text-xl font-bold text-gray-800 mt-1">
+          <p className="text-lg sm:text-xl font-bold text-gray-800 mt-1 text-center">
             {formatoMonto(totalGastos)}
           </p>
         </div>
 
         <div className="bg-fuchsia-200 border border-gray-200 rounded-xl p-4 shadow-sm">
-          <p className="text-xs sm:text-sm text-gray-500">
-            Mensuales pendientes
+          <p className="text-l sm:text-sm text-gray-500 uppercase">
+            pendientes
           </p>
 
-          <p className="text-lg sm:text-xl font-bold text-gray-800 mt-1">
+          <p className="text-lg sm:text-xl font-bold text-gray-800 mt-1 text-center">
             {formatoMonto(totalPendiente)}
           </p>
         </div>
 
         <div className="bg-amber-300 border border-gray-200 rounded-xl p-4 shadow-sm">
-          <p className="text-xs sm:text-sm text-gray-500">
+          <p className="text-l sm:text-sm text-gray-500 uppercase">
             Disponible
           </p>
 
-          <p className="text-lg sm:text-xl font-bold text-gray-800 mt-1">
+          <p className="text-lg sm:text-xl font-bold text-gray-800 mt-1 text-center">
             {formatoMonto(disponible)}
           </p>
         </div>
@@ -329,11 +325,24 @@ export default function Inicio({
 
     {/* CATEGORÍAS */}
 
-    <div className="flex flex-wrap justify-center gap-3">
+    <div className="flex flex-wrap justify-center gap-3 ">
+
+         <button
+        onClick={abrirIngresos}
+        className="w-[calc(50%-6px)] sm:w-auto min-w-[145px] bg-green-100 border border-gray-200 rounded-xl px-4 py-4 text-center shadow-sm hover:shadow-md hover:border-blue-300 transition"
+      >
+        <div className="text-2xl mb-2">
+          💵
+        </div>
+
+        <h2 className="text-base font-semibold text-gray-800">
+          Ingresos
+        </h2>
+      </button>
 
       <button
         onClick={abrirMensuales}
-        className="w-[calc(50%-6px)] sm:w-auto min-w-[145px] bg-white border border-gray-200 rounded-xl px-4 py-4 text-left shadow-sm hover:shadow-md hover:border-blue-300 transition"
+        className="w-[calc(50%-6px)] text-center sm:w-auto min-w-[145px] bg-white border border-gray-200 rounded-xl px-4 py-4 shadow-sm hover:shadow-md hover:border-blue-300 transition"
       >
         <div className="text-2xl mb-2">
           📅
@@ -344,22 +353,11 @@ export default function Inicio({
         </h2>
       </button>
 
-      <button
-        onClick={abrirIngresos}
-        className="w-[calc(50%-6px)] sm:w-auto min-w-[145px] bg-white border border-gray-200 rounded-xl px-4 py-4 text-left shadow-sm hover:shadow-md hover:border-blue-300 transition"
-      >
-        <div className="text-2xl mb-2">
-          💰
-        </div>
-
-        <h2 className="text-base font-semibold text-gray-800">
-          Ingresos
-        </h2>
-      </button>
+   
 
       <button
         onClick={abrirAlimentos}
-        className="w-[calc(50%-6px)] sm:w-auto min-w-[145px] bg-white border border-gray-200 rounded-xl px-4 py-4 text-left shadow-sm hover:shadow-md hover:border-blue-300 transition"
+        className="w-[calc(50%-6px)] sm:w-auto min-w-[145px] bg-white border border-gray-200 rounded-xl px-4 py-4 text-center shadow-sm hover:shadow-md hover:border-blue-300 transition"
       >
         <div className="text-2xl mb-2">
           🛒
@@ -372,7 +370,7 @@ export default function Inicio({
 
       <button
         onClick={abrirCombustible}
-        className="w-[calc(50%-6px)] sm:w-auto min-w-[145px] bg-white border border-gray-200 rounded-xl px-4 py-4 text-left shadow-sm hover:shadow-md hover:border-blue-300 transition"
+        className="w-[calc(50%-6px)] sm:w-auto min-w-[145px] bg-white border border-gray-200 rounded-xl px-4 py-4 text-center shadow-sm hover:shadow-md hover:border-blue-300 transition"
       >
         <div className="text-2xl mb-2">
           ⛽
@@ -385,7 +383,7 @@ export default function Inicio({
 
       <button
         onClick={abrirMedicamentos}
-        className="w-[calc(50%-6px)] sm:w-auto min-w-[145px] bg-white border border-gray-200 rounded-xl px-4 py-4 text-left shadow-sm hover:shadow-md hover:border-blue-300 transition"
+        className="w-[calc(50%-6px)] sm:w-auto min-w-[145px] bg-white border border-gray-200 rounded-xl px-4 py-4 text-center shadow-sm hover:shadow-md hover:border-blue-300 transition"
       >
         <div className="text-2xl mb-2">
           💊
@@ -398,7 +396,7 @@ export default function Inicio({
 
       <button
         onClick={abrirOtros}
-        className="w-[calc(50%-6px)] sm:w-auto min-w-[145px] bg-white border border-gray-200 rounded-xl px-4 py-4 text-left shadow-sm hover:shadow-md hover:border-blue-300 transition"
+        className="w-[calc(50%-6px)] sm:w-auto min-w-[145px] bg-white border border-gray-200 rounded-xl px-4 py-4 text-center shadow-sm hover:shadow-md hover:border-blue-300 transition"
       >
         <div className="text-2xl mb-2">
           📦
