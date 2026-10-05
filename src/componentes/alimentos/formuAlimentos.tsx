@@ -132,7 +132,28 @@ const usuario = useAuthStore((state) => state.usuario)
           />
         </div>
 
-        {/* Fecha */}
+       
+
+        {/* Detalle */}
+        <div className="sm:col-span-2">
+          <label className="block text-sm font-medium text-gray-700 mb-1">
+            Detalle
+          </label>
+
+          <input
+            type="text"
+            inputMode="numeric"
+            value={detalle}
+            onChange={(e) =>
+              setDetalle(e.target.value)
+            }
+            placeholder="Ej: Supermercado"
+            disabled={guardando}
+            className="w-full border border-gray-300 rounded-lg px-3 py-2.5 outline-none focus:ring-2 focus:ring-blue-500 disabled:bg-gray-100"
+          />
+        </div>
+
+         {/* Fecha */}
         <div>
           <label className="block text-sm font-medium text-gray-700 mb-1">
             Fecha
@@ -144,24 +165,6 @@ const usuario = useAuthStore((state) => state.usuario)
             onChange={(e) =>
               setFecha(e.target.value)
             }
-            disabled={guardando}
-            className="w-full border border-gray-300 rounded-lg px-3 py-2.5 outline-none focus:ring-2 focus:ring-blue-500 disabled:bg-gray-100"
-          />
-        </div>
-
-        {/* Detalle */}
-        <div className="sm:col-span-2">
-          <label className="block text-sm font-medium text-gray-700 mb-1">
-            Detalle
-          </label>
-
-          <input
-            type="text"
-            value={detalle}
-            onChange={(e) =>
-              setDetalle(e.target.value)
-            }
-            placeholder="Ej: Supermercado"
             disabled={guardando}
             className="w-full border border-gray-300 rounded-lg px-3 py-2.5 outline-none focus:ring-2 focus:ring-blue-500 disabled:bg-gray-100"
           />

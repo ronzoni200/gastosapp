@@ -116,6 +116,7 @@ export default function FormuCombustible() {
 
           <input
             type="number"
+            inputMode="numeric"
             value={monto}
             onChange={(e) =>
               setMonto(e.target.value)
@@ -137,19 +138,19 @@ export default function FormuCombustible() {
             onChange={(e) =>
               setTipo(
                 e.target.value as
-                  | "NAFTA"
                   | "GNC"
+                  | "NAFTA"
               )
             }
             disabled={guardando}
             className="w-full border border-gray-300 rounded-lg px-3 py-2.5 bg-white outline-none focus:ring-2 focus:ring-blue-500 disabled:bg-gray-100"
           >
             <option value="NAFTA">
-              Nafta
+              GNC
             </option>
 
             <option value="GNC">
-              GNC
+              NAFTA
             </option>
           </select>
         </div>

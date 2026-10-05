@@ -286,10 +286,10 @@ export default function Inicio({
           Cargando resumen...
         </div>
       ) : (
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-8 text-center">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-8 text-center border rounded-md p-1 bg-black shadow-sm">
 
           <div className="bg-blue-200 border border-gray-200 rounded-xl p-4 uppercase shadow-sm">
-            <p className="text-l sm:text-sm text-gray-500 uppercase">
+            <p className="text-l sm:text-sm text-black font-bold uppercase">
               Ingresos
             </p>
 
@@ -299,7 +299,7 @@ export default function Inicio({
           </div>
 
           <div className="bg-amber-300 border border-gray-200 rounded-xl p-4 shadow-sm">
-            <p className="text-l sm:text-sm text-gray-500 uppercase">
+            <p className="text-l sm:text-sm text-black font-bold uppercase">
               Disponible
             </p>
 
@@ -309,7 +309,7 @@ export default function Inicio({
           </div>
 
           <div className="bg-orange-200 border border-gray-200 rounded-xl p-4 shadow-sm">
-            <p className="text-l sm:text-sm text-gray-500 uppercase">
+            <p className="text-l sm:text-sm text-black font-bold uppercase">
               Gastos del mes
             </p>
 
@@ -319,8 +319,8 @@ export default function Inicio({
           </div>
 
           <div className="bg-fuchsia-200 border border-gray-200 rounded-xl p-4 shadow-sm">
-            <p className="text-l sm:text-sm text-gray-500 uppercase">
-              Pendientes
+            <p className="text-l sm:text-sm  text-black font-bold uppercase">
+              Pendientes del mes
             </p>
 
             <p className="text-lg sm:text-xl font-bold text-gray-800 mt-1 text-center">

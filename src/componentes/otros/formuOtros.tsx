@@ -114,6 +114,7 @@ export default function FormuOtros() {
 
           <input
             type="number"
+            inputMode="numeric"
             value={monto}
             onChange={(e) =>
               setMonto(e.target.value)

@@ -114,6 +114,7 @@ export default function FormuMedicamentos() {
 
           <input
             type="number"
+            inputMode="numeric"
             value={monto}
             onChange={(e) =>
               setMonto(e.target.value)
