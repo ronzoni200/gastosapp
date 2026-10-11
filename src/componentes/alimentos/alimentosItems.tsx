@@ -28,7 +28,7 @@ export default function AlimentosItems({
       {gastos.map((gasto) => (
         <div
           key={gasto.id}
-          className="rounded-lg border border-gray-200 px-3 py-2.5 transition  bg-green-100"
+          className="rounded-lg border border-gray-200 px-3 py-2.5 transition  bg-white"
         >
 
             <h3 className="font-semibold text-center text-l sm:text-base text-gray-800 mr-2 uppercase truncate">

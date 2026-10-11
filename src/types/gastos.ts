@@ -64,3 +64,11 @@ export type Ingreso = {
   periodo: string
   usuarioId: string
 }
+export type Pantalla =
+  | "inicio"
+  | "mensuales"
+  | "ingresos"
+  | "alimentos"
+  | "combustible"
+  | "medicamentos"
+  | "otros"

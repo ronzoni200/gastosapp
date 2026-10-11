@@ -51,14 +51,14 @@ export default function Fijos() {
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between mb-6">
 
         <div>
-          <h2 className="text-2xl font-bold text-gray-800 uppercase">
+          <h2 className="text-2xl font-bold text-white uppercase">
             Gastos mensuales
           </h2>
         </div>
 
-        <p className="text-lg font-semibold text-gray-800 mt-2">
-          Total:{" "}
-          <span className="text-blue-600">
+        <p className="text-lg font-semibold text-blue-200 mt-2">
+          TOTAL :{" "}
+          <span className="text-blue-200 font-bold text-2xl">
             ${totalGastosFijos.toLocaleString("es-AR")}
           </span>
         </p>

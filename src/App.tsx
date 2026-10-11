@@ -1,16 +1,17 @@
 import { useEffect, useState } from "react"
 
 import Fijos from "./componentes/fijos"
-import Inicio from "./componentes/inicio"
+import Inicio from "./componentes/inicio/inicio"
 import Alimentos from "./componentes/alimentos/alimentos"
 import Combustible from "./componentes/combustibles/combustible"
 import Medicamentos from "./componentes/medicamentos/medicamentos"
 import Otros from "./componentes/otros/otros"
 import Login from "./auth/login"
 import Ingresos from "./componentes/ingresos/ingresos"
-
+import type { Pantalla } from "./types/gastos"
 import { escucharEstadoAuth } from "./fnFirebase/helperAuth"
 import { useAuthStore } from "./store/authStore"
+import BtnVolver from "./componentes/btnVolver"
 
 function App() {
   const usuario = useAuthStore(
@@ -25,15 +26,7 @@ function App() {
     (state) => state.establecerUsuario
   )
 
-const [pantalla, setPantalla] = useState<
-  | "inicio"
-  | "mensuales"
-  | "ingresos"
-  | "alimentos"
-  | "combustible"
-  | "medicamentos"
-  | "otros"
->("inicio")
+const [pantalla, setPantalla] = useState<Pantalla>("inicio")
 
   useEffect(() => {
     const cancelarEscucha = escucharEstadoAuth(
@@ -61,95 +54,61 @@ const [pantalla, setPantalla] = useState<
 
   if (pantalla === "mensuales") {
     return (
-      <>
-        <button
-          onClick={() => setPantalla("inicio")}
-          className="m-4 px-4 py-2 bg-gray-200 hover:bg-gray-300 rounded-lg text-sm font-medium text-gray-800"
-        >
-          ← Volver
-        </button>
-
+      <div className="min-h-screen bg-[#0B0D10]">
+        <BtnVolver setPantalla={setPantalla} />
         <Fijos />
-      </>
+      </div>
     )
   }
 
   if (pantalla === "ingresos") {
   return (
-    <>
-      <button
-        onClick={() => setPantalla("inicio")}
-        className="m-4 px-4 py-2 bg-gray-200 hover:bg-gray-300 rounded-lg text-sm font-medium text-gray-800"
-      >
-        ← Volver
-      </button>
-
+    <div className="min-h-screen bg-[#0B0D10]">
+      <BtnVolver setPantalla={setPantalla} />
       <Ingresos />
-    </>
+    </div>
   )
 }
 
   if (pantalla === "alimentos") {
     return (
-      <>
-        <button
-          onClick={() => setPantalla("inicio")}
-          className="m-4 px-4 py-2 bg-gray-200 hover:bg-gray-300 rounded-lg text-sm font-medium text-gray-800"
-        >
-          ← Volver
-        </button>
-
+      <div className="min-h-screen bg-[#0B0D10]">
+        <BtnVolver setPantalla={setPantalla} />
         <Alimentos />
-      </>
+      </div>
     )
   }
 
   if (pantalla === "combustible") {
     return (
-      <>
-        <button
-          onClick={() => setPantalla("inicio")}
-          className="m-4 px-4 py-2 bg-gray-200 hover:bg-gray-300 rounded-lg text-sm font-medium text-gray-800"
-        >
-          ← Volver
-        </button>
-
+      <div className="min-h-screen bg-[#0B0D10]">
+        <BtnVolver setPantalla={setPantalla} />
         <Combustible />
-      </>
+      </div>
     )
   }
 
   if (pantalla === "medicamentos") {
     return (
-      <>
-        <button
-          onClick={() => setPantalla("inicio")}
-          className="m-4 px-4 py-2 bg-gray-200 hover:bg-gray-300 rounded-lg text-sm font-medium text-gray-800"
-        >
-          ← Volver
-        </button>
-
+      <div className="min-h-screen bg-[#0B0D10]">
+        <BtnVolver setPantalla={setPantalla} />
         <Medicamentos />
-      </>
+      </div>
     )
   }
 
   if (pantalla === "otros") {
     return (
-      <>
-        <button
-          onClick={() => setPantalla("inicio")}
-          className="m-4 px-4 py-2 bg-gray-200 hover:bg-gray-300 rounded-lg text-sm font-medium text-gray-800"
-        >
-          ← Volver
-        </button>
-
+      <div className="min-h-screen bg-[#0B0D10]">
+        <BtnVolver setPantalla={setPantalla} />
         <Otros />
-      </>
+      </div>
     )
   }
 
-  return (
+
+return (
+  <div className="min-h-screen bg-[#0B0D10] text-gray-100">
     <Inicio
       abrirMensuales={() =>
         setPantalla("mensuales")
@@ -166,12 +125,12 @@ const [pantalla, setPantalla] = useState<
       abrirOtros={() =>
         setPantalla("otros")
       }
-
       abrirIngresos={() =>
         setPantalla("ingresos")
       }
     />
-  )
+  </div>
+)
 }
 
 export default App

@@ -75,19 +75,18 @@ export default function Alimentos() {
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between mb-6">
 
         <div>
-          <h2 className="text-2xl font-bold text-gray-800 uppercase">
+          <h2 className="text-2xl font-bold text-white uppercase">
             Alimentos
           </h2>
 
-          <p className="text-lg font-semibold text-gray-800 mt-2">
-            Total:{" "}
-            <span className="text-blue-600">
-              $
-              {totalGastosAlimentos.toLocaleString(
-                "es-AR"
-              )}
-            </span>
-          </p>
+          <p className="text-lg font-semibold text-blue-200 my-2">
+          TOTAL :{" "}
+          <span className="text-blue-200 font-bold text-2xl">
+            ${totalGastosAlimentos.toLocaleString("es-AR")}
+          </span>
+        </p>
+
+          
         </div>
 
         <button

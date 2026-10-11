@@ -121,6 +121,7 @@ const usuario = useAuthStore((state) => state.usuario)
 
           <input
             type="number"
+            inputMode="numeric"
             value={monto}
             onChange={(e) =>
               setMonto(e.target.value)
@@ -141,8 +142,7 @@ const usuario = useAuthStore((state) => state.usuario)
           </label>
 
           <input
-            type="text"
-            inputMode="numeric"
+            type="text"            
             value={detalle}
             onChange={(e) =>
               setDetalle(e.target.value)

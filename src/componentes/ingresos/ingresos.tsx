@@ -168,34 +168,29 @@ const [mostrarFormulario, setMostrarFormulario] = useState(false)
     <section className="w-full max-w-5xl mx-auto px-4 py-6">
 
       <div className="mb-6">
-        <h1 className="text-2xl font-bold text-gray-800 uppercase">
+        <h1 className="text-2xl font-bold text-white uppercase">
           Ingresos
         </h1>
 
-        <p className="text-gray-500 mt-1 capitalize">
+        <p className="text-white mt-1 capitalize">
           {nombreMes} {anio}
         </p>
       </div>
 
-      <div className="bg-white border border-gray-200 rounded-xl p-5 mb-6 shadow-sm">
-
-        <p className="text-sm text-gray-500">
-          Total:
+      <p className="text-lg font-semibold text-green-400 my-2">
+          TOTAL :{" "}
+          <span className="text-green-400 font-bold text-2xl">
+            ${totalIngresos.toLocaleString("es-AR")}
+          </span>
         </p>
 
-        <p className="text-2xl font-bold text-green-600 mt-1">
-          ${" "}
-          {totalIngresos.toLocaleString(
-            "es-AR"
-          )}
-        </p>
 
-      </div>
+      
 
       {!mostrarFormulario && (
         <button
           onClick={() => setMostrarFormulario(true)}
-          className="mb-6 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition"
+          className="mb-6 px-4 py-2 bg-green-700 text-white rounded-lg hover:cursor-pointer transition uppercase"
         >
           + Agregar ingreso
         </button>

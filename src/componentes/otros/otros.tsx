@@ -53,24 +53,21 @@ export default function Otros() {
   return (
     <main className="max-w-4xl mx-auto px-4 sm:px-6 pb-8">
       <div className="mb-6">
-        <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 uppercase">
+        <h1 className="text-2xl sm:text-3xl font-bold text-white uppercase">
           Otros
         </h1>
 
-        <p className="text-sm sm:text-base text-gray-500 mt-1 capitalize">
+        <p className="text-sm sm:text-base text-white mt-1 capitalize">
           {nombreMes} {anio}
         </p>
       </div>
 
-      <div className="bg-white border border-gray-200 rounded-xl shadow-sm p-4 sm:p-6 mb-6">
-        <p className="text-sm text-gray-500">
-          Total:
+     <p className="text-lg font-semibold text-blue-200 my-2">
+          TOTAL :{" "}
+          <span className="text-blue-200 font-bold text-2xl">
+            ${total.toLocaleString("es-AR")}
+          </span>
         </p>
-
-        <p className="text-2xl sm:text-3xl font-bold text-gray-900 mt-1">
-          ${total.toLocaleString("es-AR")}
-        </p>
-      </div>
 
       <div className="mb-6">
         <button
