@@ -43,62 +43,47 @@ export default function IngresosItems({
     )
   }
 
+
 return (
   <div className="grid grid-cols-1 gap-2">
-
     {ingresos.map((ingreso) => (
       <div
         key={ingreso.id}
-        className="bg-white border border-gray-200 rounded-lg px-3 py-2 transition"
+        className={`${
+          ingreso.usuarioId === "7OrWMf2O81Pb7f0c0PJHnADawhG2"
+            ? "bg-pink-400 border-pink-600"
+            : ingreso.usuarioId === "FTmaoibGWKeTk90fd6yv3w8x6r93"
+              ? "bg-blue-800 border-blue-900"
+              : "bg-white border-gray-200"
+        } border rounded-lg px-3 py-2 transition`}
       >
-        <h3 className="font-semibold text-center text-l sm:text-base text-gray-800 mr-2 uppercase truncate">
-          {ingreso.detalle}  
+        <h3 className="font-semibold text-center text-base text-white mr-2 uppercase truncate">
+          {ingreso.detalle}
         </h3>
 
         <div className="flex items-center justify-between">
-
           {/* Información */}
           <div className="flex flex-col min-w-0 flex-1">
+            <p className="text-sm text-white/80">
+              {ingreso.fecha}
+            </p>
 
-            <p className="text-sm text-gray-500">
-                {ingreso.fecha}
-              </p>
+            {/* Monto */}
+            <p className="text-base font-bold text-white">
+              ${ingreso.monto.toLocaleString("es-AR")}
+            </p>
 
-            <div className="flex">
-
-               
-
-              {/* Monto */}
-              <p className=" text-l sm:text-base font-bold text-orange-600">
-                ${ingreso.monto.toLocaleString("es-AR")}
-              </p>
-
-              
-
-
-            </div>
-
-              <p className="text-xs sm:text-sm text-gray-400 uppercase">
-                👤 {obtenerNombrePorUid(ingreso.usuarioId)}
-              </p>
-            
-
+            <p className="text-xs sm:text-sm text-white/80 uppercase">
+              👤 {obtenerNombrePorUid(ingreso.usuarioId)}
+            </p>
           </div>
 
           {/* Acciones */}
           <div className="flex shrink-0 gap-1">
-
             {/* Editar */}
             <button
-              onClick={() =>
-                comenzarEdicion(
-                  ingreso.id
-                )
-              }
-              disabled={
-                guardando ||
-                eliminando
-              }
+              onClick={() => comenzarEdicion(ingreso.id)}
+              disabled={guardando || eliminando}
               className="px-2 py-1.5 rounded-md bg-blue-100 hover:bg-blue-200 text-blue-800 text-[10px] sm:text-xs font-medium transition disabled:opacity-50"
             >
               EDITAR
@@ -107,29 +92,18 @@ return (
             {/* Eliminar */}
             <button
               onClick={() =>
-                borrar(
-                  ingreso.id,
-                  ingreso.detalle
-                )
+                borrar(ingreso.id, ingreso.detalle)
               }
-              disabled={
-                guardando ||
-                eliminando
-              }
+              disabled={guardando || eliminando}
               className="px-2 py-1.5 rounded-md bg-red-100 hover:bg-red-200 text-red-800 text-[10px] sm:text-xs font-medium transition disabled:opacity-50"
             >
-              {eliminando
-                ? "Eliminando..."
-                : "ELIMINAR"}
+              {eliminando ? "Eliminando..." : "ELIMINAR"}
             </button>
-
           </div>
-
         </div>
-
       </div>
     ))}
-
   </div>
 )
+
 }

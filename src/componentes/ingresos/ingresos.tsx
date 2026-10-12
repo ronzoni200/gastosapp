@@ -6,6 +6,7 @@ import { usePeriodoStore } from "../../store/periodoStore"
 
 import FormuIngresos from "./formuIngresos"
 import IngresosItems from "./ingresosItems"
+import GraficoBarra from "./graficoBarra"
 
 export default function Ingresos() {
   const usuario = useAuthStore(
@@ -164,6 +165,20 @@ const [mostrarFormulario, setMostrarFormulario] = useState(false)
     month: "long",
   })
 
+  const totalGus = ingresosDelPeriodo
+  .filter((ingreso) => ingreso.usuarioId === "FTmaoibGWKeTk90fd6yv3w8x6r93")
+  .reduce((total, ingreso) => total + ingreso.monto, 0)
+
+  const totalTefy = ingresosDelPeriodo
+  .filter((ingreso) => ingreso.usuarioId === "7OrWMf2O81Pb7f0c0PJHnADawhG2")
+  .reduce((total, ingreso) => total + ingreso.monto, 0)
+
+  const porcentajeGus =
+  totalIngresos > 0 ? (totalGus / totalIngresos) * 100 : 0
+
+  const porcentajeTefy =
+  totalIngresos > 0 ? (totalTefy / totalIngresos) * 100 : 0
+
   return (
     <section className="w-full max-w-5xl mx-auto px-4 py-6">
 
@@ -184,6 +199,13 @@ const [mostrarFormulario, setMostrarFormulario] = useState(false)
           </span>
         </p>
 
+
+      <GraficoBarra 
+      porcentajeGus={porcentajeGus}
+      totalGus={totalGus}
+      porcentajeTefy={porcentajeTefy}
+      totalTefy={totalTefy}
+      />
 
       
 

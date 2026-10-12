@@ -10,6 +10,7 @@ import PeriodoMes from "./periodoMes"
 import Panerl from "./panel"
 import { sumarMontos } from "../../utils/calculos"
 import BotonCategoria from "./BotonCategoria"
+import GraficoPanel from "./graficoPanel"
 
 type Props = {
   abrirMensuales: () => void
@@ -157,6 +158,7 @@ useEffect(() => {
 
 {/* CATEGORÍAS */}
 
+
 <div className="flex flex-wrap justify-center gap-3">
 
   <BotonCategoria
@@ -208,6 +210,17 @@ useEffect(() => {
   />
 
 </div>
+{/* GRÁFICO DE GASTOS */}
+{!cargandoResumen && (
+  <GraficoPanel
+    totalFijos={totalFijos}
+    totalAlimentos={totalAlimentos}
+    totalCombustible={totalCombustible}
+    totalMedicamentos={totalMedicamentos}
+    totalOtros={totalOtros}
+    formatoMonto={formatoMonto}
+  />
+)}
 
     </main>
   )
