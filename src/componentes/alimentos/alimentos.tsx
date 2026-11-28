@@ -1,4 +1,5 @@
 import { useEffect } from "react"
+import { ordenarPorFechaDesc } from "../../utils/ordenar"
 
 import { useAlimentosStore } from "../../store/alimentosStore"
 import { usePeriodoStore } from "../../store/periodoStore"
@@ -59,10 +60,12 @@ export default function Alimentos() {
   }, [cargarGastosAlimentos])
 
   const gastosDelPeriodo =
-    gastosAlimentos.filter(
-      (gasto) =>
-        gasto.periodo ===
-        periodoSeleccionado
+    ordenarPorFechaDesc(
+      gastosAlimentos.filter(
+        (gasto) =>
+          gasto.periodo ===
+          periodoSeleccionado
+      )
     )
 
   const totalGastosAlimentos = gastosDelPeriodo.reduce( (total, gasto) => total + gasto.monto,0 )

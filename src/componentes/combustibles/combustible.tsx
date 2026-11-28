@@ -1,4 +1,5 @@
 import { useEffect } from "react"
+import { ordenarPorFechaDesc } from "../../utils/ordenar"
 import { useCombustibleStore } from "../../store/combustibleStore"
 import { usePeriodoStore } from "../../store/periodoStore"
 import FormuCombustible from "./formuCombustible"
@@ -24,9 +25,11 @@ export default function Combustible() {
     cargarGastosCombustible()
   }, [cargarGastosCombustible])
 
-  const gastosDelPeriodo = gastosCombustible.filter(
-    (gasto) =>
-      gasto.periodo === periodoSeleccionado
+  const gastosDelPeriodo = ordenarPorFechaDesc(
+    gastosCombustible.filter(
+      (gasto) =>
+        gasto.periodo === periodoSeleccionado
+    )
   )
 
   const total = gastosDelPeriodo.reduce(

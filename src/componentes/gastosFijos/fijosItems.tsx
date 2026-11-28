@@ -1,4 +1,5 @@
 import { usePeriodoStore } from "../../store/periodoStore"
+import { ordenarPorFechaDesc } from "../../utils/ordenar"
 import { useGastosStore } from "../../store/gastosStore"
 
 type Props = {
@@ -18,9 +19,11 @@ export default function FijosItems({
     (state) => state.periodoSeleccionado
   )
 
-  const gastosDelPeriodo = gastosFijos.filter(
-    (gasto) =>
-      gasto.periodo === periodoSeleccionado
+  const gastosDelPeriodo = ordenarPorFechaDesc(
+    gastosFijos.filter(
+      (gasto) =>
+        gasto.periodo === periodoSeleccionado
+    )
   )
 
   return (

@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react"
+import { ordenarPorFechaDesc } from "../../utils/ordenar"
 
 import { useIngresosStore } from "../../store/ingresosStore"
 import { useAuthStore } from "../../store/authStore"
@@ -139,10 +140,12 @@ const [mostrarFormulario, setMostrarFormulario] = useState(false)
   }
 
   const ingresosDelPeriodo =
-    ingresos.filter(
-      (ingreso) =>
-        ingreso.periodo ===
-        periodoSeleccionado
+    ordenarPorFechaDesc(
+      ingresos.filter(
+        (ingreso) =>
+          ingreso.periodo ===
+          periodoSeleccionado
+      )
     )
 
   const totalIngresos =
